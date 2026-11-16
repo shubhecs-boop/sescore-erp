@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.set_tender_scrape_cron(text, boolean) FROM PUBLIC, anon;

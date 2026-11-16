@@ -1,0 +1,1 @@
+ALTER VIEW public.v_sc_retention_balance SET (security_invoker = true);
