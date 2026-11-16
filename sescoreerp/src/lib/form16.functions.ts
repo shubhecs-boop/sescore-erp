@@ -91,7 +91,7 @@ function fyRange(fyStart: number) {
 
 export const getForm16 = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ employeeId: z.string().uuid(), fyStart: z.number().int().min(2000).max(2100) }).parse)
+  .validator(z.object({ employeeId: z.string().uuid(), fyStart: z.number().int().min(2000).max(2100) }).parse)
   .handler(async ({ data, context }): Promise<Form16Data> => {
     const { supabase } = context;
     const { startDate, endDate, label } = fyRange(data.fyStart);
@@ -231,7 +231,7 @@ export const getForm16 = createServerFn({ method: "GET" })
 
 export const listForm16Employees = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ fyStart: z.number().int() }).parse)
+  .validator(z.object({ fyStart: z.number().int() }).parse)
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { startDate, endDate } = fyRange(data.fyStart);

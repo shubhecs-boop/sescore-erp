@@ -66,7 +66,7 @@ async function callAI(model: string, messages: any[], jsonMode = false) {
 // ---------- AI: analyze tender text/url ----------
 export const aiAnalyzeTender = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       text: z.string().optional(),
       url: z.string().url().optional(),
@@ -124,7 +124,7 @@ Dates ISO 8601. Scores 0-100. Score against this company: ${profile}`;
 // ---------- AI: insight panel for an existing tender ----------
 export const aiTenderInsight = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ tender_id: z.string().uuid() }))
+  .validator(z.object({ tender_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     const sb = context.supabase;
@@ -201,7 +201,7 @@ ${scope || "(none)"}`;
 
 export const aiScoreTender = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ tender_id: z.string().uuid() }))
+  .validator(z.object({ tender_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     return scoreTenderInternal(context.supabase, data.tender_id);
@@ -209,7 +209,7 @@ export const aiScoreTender = createServerFn({ method: "POST" })
 
 export const aiScoreUnscoredTenders = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ limit: z.number().min(1).max(50).default(10) }))
+  .validator(z.object({ limit: z.number().min(1).max(50).default(10) }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     const sb = context.supabase;
@@ -395,7 +395,7 @@ export async function _scrapePortalCore(portalId: string) {
 // Thin server-fn wrapper for the UI (auth required).
 export const scrapePortal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ portal_id: z.string().uuid() }))
+  .validator(z.object({ portal_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     return _scrapePortalCore(data.portal_id);
@@ -460,7 +460,7 @@ export const scrapeDuePortals = createServerFn({ method: "POST" })
 // ---------- AI: extract text from a tender document URL ----------
 export const aiExtractDocText = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ document_id: z.string().uuid() }))
+  .validator(z.object({ document_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     const sb = context.supabase;
@@ -523,7 +523,7 @@ ${docSummaries || "(none)"}`;
 
 export const aiTenderAssistant = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({
+  .validator(z.object({
     tender_id: z.string().uuid(),
     history: z.array(z.object({ role: z.enum(["user","assistant"]), content: z.string() })).max(40).default([]),
     user_msg: z.string().min(1).max(4000),
@@ -544,7 +544,7 @@ ${ctx}`;
 
 export const aiSuggestEligibility = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ tender_id: z.string().uuid() }))
+  .validator(z.object({ tender_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     const sb = context.supabase;
@@ -579,7 +579,7 @@ Cover: turnover thresholds, similar-work experience, EPF/ESIC/GST registrations,
 
 export const aiDraftPrebidQueries = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ tender_id: z.string().uuid() }))
+  .validator(z.object({ tender_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     const ctx = await buildTenderContext(context.supabase, data.tender_id);
@@ -599,7 +599,7 @@ Focus: ambiguous scope, conflicting clauses, eligibility relaxation requests, pa
 
 export const aiGenerateCoverLetter = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ tender_id: z.string().uuid() }))
+  .validator(z.object({ tender_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     const ctx = await buildTenderContext(context.supabase, data.tender_id);
@@ -613,7 +613,7 @@ export const aiGenerateCoverLetter = createServerFn({ method: "POST" })
 
 export const aiGenerateCompliance = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ tender_id: z.string().uuid() }))
+  .validator(z.object({ tender_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertAnyRole(context.supabase, context.userId, [...TENDER_ROLES]);
     const ctx = await buildTenderContext(context.supabase, data.tender_id);

@@ -44,7 +44,7 @@ async function assertAdmin(userId: string) {
 
 export const createUserAccount = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => createSchema.parse(d))
+  .validator((d) => createSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.userId);
 
@@ -82,7 +82,7 @@ const deleteSchema = z.object({ userId: z.string().uuid() });
 
 export const deleteUserAccount = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => deleteSchema.parse(d))
+  .validator((d) => deleteSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.userId);
     if (data.userId === context.userId) throw new Error("You can't delete your own account");
@@ -95,7 +95,7 @@ const resetSchema = z.object({ email: z.string().email(), redirectTo: z.string()
 
 export const sendPasswordResetForUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => resetSchema.parse(d))
+  .validator((d) => resetSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.userId);
     const { error } = await supabaseAdmin.auth.admin.generateLink({

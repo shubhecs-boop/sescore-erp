@@ -13,7 +13,7 @@ const LineSchema = z.object({
 
 export const createIndent = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { project_id?: string | null; notes?: string; lines: z.infer<typeof LineSchema>[] }) => d)
+  .validator((d: { project_id?: string | null; notes?: string; lines: z.infer<typeof LineSchema>[] }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, ["super_admin","admin","purchase_manager","store_keeper","site_engineer","project_manager"]);
@@ -34,7 +34,7 @@ export const createIndent = createServerFn({ method: "POST" })
 
 export const floatRFQFromIndent = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { indent_id: string; due_at?: string | null; notes?: string }) => d)
+  .validator((d: { indent_id: string; due_at?: string | null; notes?: string }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, ["super_admin","admin","purchase_manager"]);
@@ -59,7 +59,7 @@ export const floatRFQFromIndent = createServerFn({ method: "POST" })
 
 export const recordRFQResponse = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: {
+  .validator((d: {
     rfq_id: string;
     vendor_id: string;
     rate: number;
@@ -79,7 +79,7 @@ export const recordRFQResponse = createServerFn({ method: "POST" })
 
 export const convertRFQToPO = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { rfq_id: string; vendor_id: string }) => d)
+  .validator((d: { rfq_id: string; vendor_id: string }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, ["super_admin","admin","purchase_manager","accounts"]);
@@ -149,7 +149,7 @@ async function logApproval(supabase: any, userId: string, params: {
 
 export const approvePO = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { po_id: string; comment?: string | null }) => d)
+  .validator((d: { po_id: string; comment?: string | null }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, ["super_admin","admin","accounts"]);
@@ -161,7 +161,7 @@ export const approvePO = createServerFn({ method: "POST" })
 
 export const signPOStep = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { po_id: string; step_no: number; step_name: string; action: "signed" | "rejected"; comment?: string | null }) => d)
+  .validator((d: { po_id: string; step_no: number; step_name: string; action: "signed" | "rejected"; comment?: string | null }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, ["super_admin","admin","accounts","purchase_manager"]);
@@ -174,7 +174,7 @@ export const signPOStep = createServerFn({ method: "POST" })
 
 export const signGRNStep = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { grn_id: string; step_no: number; step_name: string; action: "signed" | "rejected"; comment?: string | null }) => d)
+  .validator((d: { grn_id: string; step_no: number; step_name: string; action: "signed" | "rejected"; comment?: string | null }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, ["super_admin","admin","store_keeper","purchase_manager"]);
@@ -189,7 +189,7 @@ export const signGRNStep = createServerFn({ method: "POST" })
 
 export const createGRN = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: {
+  .validator((d: {
     po_id: string;
     notes?: string | null;
     lines: { po_line_id: string; item_id?: string | null; qty_received: number; qty_accepted: number; rate?: number | null; remarks?: string | null }[];
@@ -223,7 +223,7 @@ export const createGRN = createServerFn({ method: "POST" })
 
 export const getThreeWayMatch = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { po_id: string }) => d)
+  .validator((d: { po_id: string }) => d)
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const [{ data: po }, { data: pol }, { data: grns }, { data: invs }] = await Promise.all([

@@ -8,7 +8,7 @@ const ADMIN_ROLES = ["super_admin", "admin", "accounts", "project_manager"] as c
 
 export const listAnalyticsAlerts = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     (i: { status?: "open" | "acknowledged" | "resolved" | "all"; kind?: string; limit?: number }) => i ?? {},
   )
   .handler(async ({ data, context }) => {
@@ -41,7 +41,7 @@ export const getAnalyticsKpiSnapshot = createServerFn({ method: "GET" })
 
 export const setAnalyticsAlertStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ id: z.string().uuid(), status: z.enum(["open", "acknowledged", "resolved"]) }).parse)
+  .validator(z.object({ id: z.string().uuid(), status: z.enum(["open", "acknowledged", "resolved"]) }).parse)
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.rpc("set_analytics_alert_status", {
       _alert_id: data.id,

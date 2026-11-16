@@ -38,7 +38,7 @@ export const listConversations = createServerFn({ method: "GET" })
 
 export const getConversation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ id: z.string().uuid() }).parse)
+  .validator(z.object({ id: z.string().uuid() }).parse)
   .handler(async ({ data, context }) => {
     const [{ data: conv }, { data: msgs }] = await Promise.all([
       context.supabase.from("ai_conversations").select("*").eq("id", data.id).maybeSingle(),
@@ -53,7 +53,7 @@ export const getConversation = createServerFn({ method: "POST" })
 
 export const renameConversation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ id: z.string().uuid(), title: z.string().min(1).max(120) }).parse)
+  .validator(z.object({ id: z.string().uuid(), title: z.string().min(1).max(120) }).parse)
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("ai_conversations")
@@ -65,7 +65,7 @@ export const renameConversation = createServerFn({ method: "POST" })
 
 export const deleteConversation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ id: z.string().uuid() }).parse)
+  .validator(z.object({ id: z.string().uuid() }).parse)
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.from("ai_conversations").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -77,7 +77,7 @@ export const deleteConversation = createServerFn({ method: "POST" })
 // -----------------------------------------------------------------------------
 export const sendCopilotMessage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       conversation_id: z.string().uuid().nullable().optional(),
       message: z.string().min(1).max(8000),
@@ -278,7 +278,7 @@ export const sendCopilotMessage = createServerFn({ method: "POST" })
 // -----------------------------------------------------------------------------
 export const recordCopilotFeedback = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       message_id: z.string().uuid(),
       log_id: z.string().uuid().nullable().optional(),

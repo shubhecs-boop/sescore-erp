@@ -23,7 +23,7 @@ const inviteSchema = z.object({
 
 export const inviteVendorUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => inviteSchema.parse(d))
+  .validator((d) => inviteSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertCanInvite(context.userId);
 
@@ -78,7 +78,7 @@ const revokeSchema = z.object({ vendor_user_id: z.string().uuid() });
 
 export const revokeVendorUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => revokeSchema.parse(d))
+  .validator((d) => revokeSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertCanInvite(context.userId);
     const { error } = await supabaseAdmin.from("vendor_users")
@@ -91,7 +91,7 @@ const listSchema = z.object({ vendor_id: z.string().uuid() }).optional();
 
 export const listVendorUsers = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => listSchema.parse(d))
+  .validator((d) => listSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertCanInvite(context.userId);
     let q = supabaseAdmin

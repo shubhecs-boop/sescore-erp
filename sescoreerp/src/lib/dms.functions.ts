@@ -9,7 +9,7 @@ const OCR_MODEL = "google/gemini-2.5-flash";
 // ---------- Signatures ----------
 export const listSignatures = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ document_id: z.string().uuid() }).parse)
+  .validator(z.object({ document_id: z.string().uuid() }).parse)
   .handler(async ({ data, context }) => {
     const { data: rows, error } = await context.supabase
       .from("document_signatures")
@@ -22,7 +22,7 @@ export const listSignatures = createServerFn({ method: "POST" })
 
 export const addSignature = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       document_id: z.string().uuid(),
       version: z.number().int().min(1).default(1),
@@ -59,7 +59,7 @@ export const addSignature = createServerFn({ method: "POST" })
 
 export const addBulkSignatures = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       document_ids: z.array(z.string().uuid()).min(1).max(100),
       signer_name: z.string().min(1).max(160),
@@ -100,7 +100,7 @@ export const addBulkSignatures = createServerFn({ method: "POST" })
 // ---------- Retention ----------
 export const getRetention = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ document_id: z.string().uuid() }).parse)
+  .validator(z.object({ document_id: z.string().uuid() }).parse)
   .handler(async ({ data, context }) => {
     const { data: row } = await context.supabase
       .from("document_retention")
@@ -112,7 +112,7 @@ export const getRetention = createServerFn({ method: "POST" })
 
 export const upsertRetention = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       document_id: z.string().uuid(),
       retention_months: z.number().int().min(1).max(600),
@@ -145,7 +145,7 @@ export const upsertRetention = createServerFn({ method: "POST" })
 // ---------- OCR ----------
 export const getOcr = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ document_id: z.string().uuid(), version: z.number().int().min(1).default(1) }).parse)
+  .validator(z.object({ document_id: z.string().uuid(), version: z.number().int().min(1).default(1) }).parse)
   .handler(async ({ data, context }) => {
     const { data: row } = await context.supabase
       .from("document_ocr")
@@ -158,7 +158,7 @@ export const getOcr = createServerFn({ method: "POST" })
 
 export const runOcr = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       document_id: z.string().uuid(),
       version: z.number().int().min(1).default(1),

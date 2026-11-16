@@ -13,7 +13,7 @@ function adminClient() {
  * 10-fail-in-15-min login throttle. Called by the login form before submit.
  */
 export const checkLoginThrottle = createServerFn({ method: "POST" })
-  .inputValidator((input: { email: string }) => ({
+  .validator((input: { email: string }) => ({
     email: String(input?.email ?? "").trim().toLowerCase().slice(0, 320),
   }))
   .handler(async ({ data }) => {
@@ -32,7 +32,7 @@ export const checkLoginThrottle = createServerFn({ method: "POST" })
  * sanitises and stores the row.
  */
 export const recordLoginAttempt = createServerFn({ method: "POST" })
-  .inputValidator((input: { email: string; success: boolean; reason?: string }) => ({
+  .validator((input: { email: string; success: boolean; reason?: string }) => ({
     email: String(input?.email ?? "").trim().toLowerCase().slice(0, 320),
     success: !!input?.success,
     reason: input?.reason ? String(input.reason).slice(0, 200) : null,

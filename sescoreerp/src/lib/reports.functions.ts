@@ -80,7 +80,7 @@ async function buildArtifact(
 /** Run a saved report definition on demand and return a signed download URL. */
 export const runReport = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { definitionId: string; format?: "xlsx" | "csv"; filters?: Record<string, unknown> }) =>
+  .validator((d: { definitionId: string; format?: "xlsx" | "csv"; filters?: Record<string, unknown> }) =>
     z
       .object({
         definitionId: z.string().uuid(),
@@ -165,7 +165,7 @@ export const runReport = createServerFn({ method: "POST" })
 /** Create a recurring schedule for a report. */
 export const createReportSchedule = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     (d: {
       definitionId: string;
       name: string;
@@ -208,7 +208,7 @@ export const createReportSchedule = createServerFn({ method: "POST" })
 /** List recent runs (admin sees all, others see their own — enforced by RLS). */
 export const listReportRuns = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { definitionId?: string; limit?: number }) =>
+  .validator((d: { definitionId?: string; limit?: number }) =>
     z.object({ definitionId: z.string().uuid().optional(), limit: z.number().int().min(1).max(200).optional() }).parse(d),
   )
   .handler(async ({ data, context }) => {

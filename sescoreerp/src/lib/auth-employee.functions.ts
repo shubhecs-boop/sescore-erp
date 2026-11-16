@@ -8,7 +8,7 @@ import { toE164 } from "@/lib/admin-users.functions";
 const mask = (s: string | null) => (s ? s.replace(/^(\+\d{2})(\d+)(\d{4})$/, (_m, a, b, c) => `${a} ${"•".repeat(Math.max(0, b.length))} ${c}`) : null);
 
 export const resolveEmployeeLogin = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ employee_code: z.string().trim().min(2).max(40) }).parse)
+  .validator(z.object({ employee_code: z.string().trim().min(2).max(40) }).parse)
   .handler(async ({ data }) => {
     const { data: ok } = await supabaseAdmin.rpc("rl_check", { _bucket: "auth.resolve_emp", _key: data.employee_code.toLowerCase(), _max: 10, _window_seconds: 300 });
     if (ok === false) throw new Error("Too many attempts — try again in a few minutes.");

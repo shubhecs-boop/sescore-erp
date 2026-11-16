@@ -9,12 +9,12 @@ import { ArrowLeft, ExternalLink, FileText, Package, Wallet, GitMerge, AlertTria
 import { format, differenceInDays } from "date-fns";
 import { VarianceApprovalCard } from "@/components/procurement/VarianceApprovalCard";
 
-function InvoiceErrorBoundary({ error, reset }: { error: Error; reset: () => void }) {
+function InvoiceErrorBoundary({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   return (
     <div className="p-6 space-y-3">
       <div className="text-destructive font-semibold">Failed to load invoice</div>
-      <div className="text-sm text-muted-foreground">{error.message}</div>
+      <div className="text-sm text-muted-foreground">{error instanceof Error ? error.message : String(error)}</div>
       <Button size="sm" onClick={() => { router.invalidate(); reset(); }}>Retry</Button>
     </div>
   );

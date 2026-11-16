@@ -6,7 +6,7 @@ const STOREKEEPER_ROLES = ["super_admin", "admin", "store_keeper", "purchase_man
 
 export const recordStockMovement = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: {
+  .validator((d: {
     item_id: string;
     from_warehouse?: string | null;
     to_warehouse?: string | null;
@@ -40,7 +40,7 @@ export const recordStockMovement = createServerFn({ method: "POST" })
 
 export const setGRNWarehouse = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { grn_id: string; warehouse_id: string }) => d)
+  .validator((d: { grn_id: string; warehouse_id: string }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, [...STOREKEEPER_ROLES]);
@@ -54,7 +54,7 @@ export const setGRNWarehouse = createServerFn({ method: "POST" })
 
 export const postGRNToStock = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { grn_id: string; warehouse_id: string }) => d)
+  .validator((d: { grn_id: string; warehouse_id: string }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, [...STOREKEEPER_ROLES]);

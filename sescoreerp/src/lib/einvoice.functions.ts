@@ -29,7 +29,7 @@ async function mintIrn(invoiceNo: string, totalCents: number) {
 
 export const generateInvoiceIrn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { invoice_id: string }) => data)
+  .validator((data: { invoice_id: string }) => data)
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { data: inv, error } = await supabase

@@ -10,7 +10,7 @@ export function RoutePending() {
   );
 }
 
-export function RouteError({ error, reset }: { error: Error; reset: () => void }) {
+export function RouteError({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   return (
     <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-6 m-4">
@@ -18,7 +18,7 @@ export function RouteError({ error, reset }: { error: Error; reset: () => void }
         <AlertTriangle className="h-5 w-5 text-destructive mt-0.5 shrink-0" />
         <div className="flex-1 min-w-0">
           <h3 className="font-semibold text-destructive">This page failed to load</h3>
-          <p className="text-sm text-muted-foreground mt-1 break-words">{error.message}</p>
+          <p className="text-sm text-muted-foreground mt-1 break-words">{error instanceof Error ? error.message : String(error)}</p>
           <div className="mt-4 flex gap-2">
             <button
               onClick={() => { router.invalidate(); reset(); }}

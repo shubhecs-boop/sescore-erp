@@ -16,7 +16,7 @@ export const getSlaSettings = createServerFn({ method: "GET" })
 
 export const updateSlaSettings = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       reminder_hours: z.number().int().min(1).max(720),
       escalation_hours: z.number().int().min(1).max(720),

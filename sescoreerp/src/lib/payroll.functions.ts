@@ -39,7 +39,7 @@ async function aiExplain(payload: object): Promise<{ explanation: string; anomal
 
 export const runPayroll = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: RunInput) => {
+  .validator((d: RunInput) => {
     if (!d || typeof d.year !== "number" || typeof d.month !== "number") throw new Error("year and month required");
     if (d.month < 1 || d.month > 12) throw new Error("month 1-12");
     return d;
@@ -202,7 +202,7 @@ export const runPayroll = createServerFn({ method: "POST" })
 
 export const approvePayroll = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { run_id: string }) => { if (!d?.run_id) throw new Error("run_id required"); return d; })
+  .validator((d: { run_id: string }) => { if (!d?.run_id) throw new Error("run_id required"); return d; })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);

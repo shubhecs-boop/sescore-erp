@@ -8,7 +8,7 @@ const MODEL = "google/gemini-2.5-flash";
 
 export const suggestAppraisal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       appraisal_id: z.string().uuid(),
       employee: z.object({ name: z.string(), designation: z.string().nullable().optional(), department: z.string().nullable().optional(), ctc_annual: z.number().nullable().optional() }),

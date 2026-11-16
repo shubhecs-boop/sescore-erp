@@ -11,7 +11,7 @@ const GROUP_CREATORS = ["super_admin", "admin", "hr", "accounts"];
 
 export const createChatConversation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       type: z.enum(["direct", "group"]),
       name: z.string().max(120).optional().nullable(),

@@ -5,7 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 /** Forward geocode: address → { lat, lng, formatted_address }. */
 export const geocodeAddress = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ address: z.string().min(2).max(500) }).parse(d))
+  .validator((d) => z.object({ address: z.string().min(2).max(500) }).parse(d))
   .handler(async ({ data }) => {
     const GATEWAY = "https://connector-gateway.lovable.dev/google_maps";
     const lk = process.env.LOVABLE_API_KEY;
@@ -32,7 +32,7 @@ export const geocodeAddress = createServerFn({ method: "POST" })
 /** Reverse geocode: lat/lng → formatted address. */
 export const reverseGeocode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ lat: z.number(), lng: z.number() }).parse(d))
+  .validator((d) => z.object({ lat: z.number(), lng: z.number() }).parse(d))
   .handler(async ({ data }) => {
     const GATEWAY = "https://connector-gateway.lovable.dev/google_maps";
     const lk = process.env.LOVABLE_API_KEY;

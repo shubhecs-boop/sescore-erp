@@ -42,7 +42,7 @@ async function logAction(
 
 export const submitForApproval = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ runId: z.string().uuid(), comment: z.string().optional() }).parse)
+  .validator(z.object({ runId: z.string().uuid(), comment: z.string().optional() }).parse)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: run, error } = await supabase
@@ -71,7 +71,7 @@ export const submitForApproval = createServerFn({ method: "POST" })
 
 export const approveRun = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ runId: z.string().uuid(), comment: z.string().min(1, "Approval comment required") }).parse)
+  .validator(z.object({ runId: z.string().uuid(), comment: z.string().min(1, "Approval comment required") }).parse)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: run, error } = await supabase
@@ -105,7 +105,7 @@ export const approveRun = createServerFn({ method: "POST" })
 
 export const rejectRun = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ runId: z.string().uuid(), reason: z.string().min(3, "Rejection reason required") }).parse)
+  .validator(z.object({ runId: z.string().uuid(), reason: z.string().min(3, "Rejection reason required") }).parse)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: run, error } = await supabase
@@ -135,7 +135,7 @@ export const rejectRun = createServerFn({ method: "POST" })
 
 export const markRunPaid = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ runId: z.string().uuid(), comment: z.string().optional() }).parse)
+  .validator(z.object({ runId: z.string().uuid(), comment: z.string().optional() }).parse)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: run, error } = await supabase
@@ -153,7 +153,7 @@ export const markRunPaid = createServerFn({ method: "POST" })
 
 export const reopenRun = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ runId: z.string().uuid(), comment: z.string().min(3, "Reason required") }).parse)
+  .validator(z.object({ runId: z.string().uuid(), comment: z.string().min(3, "Reason required") }).parse)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: run, error } = await supabase
@@ -176,7 +176,7 @@ export const reopenRun = createServerFn({ method: "POST" })
 
 export const addRunComment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ runId: z.string().uuid(), comment: z.string().min(1) }).parse)
+  .validator(z.object({ runId: z.string().uuid(), comment: z.string().min(1) }).parse)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: run } = await supabase.from("payroll_runs").select("status").eq("id", data.runId).single();
@@ -199,7 +199,7 @@ export const listRunsWithApprovalState = createServerFn({ method: "GET" })
 
 export const getApprovalTrail = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ runId: z.string().uuid() }).parse)
+  .validator(z.object({ runId: z.string().uuid() }).parse)
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { data: trail, error } = await supabase
@@ -268,7 +268,7 @@ async function bulkProcess(
 
 export const bulkApproveRuns = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       runIds: z.array(z.string().uuid()).min(1, "Select at least one run").max(100),
       comment: z.string().trim().min(1, "Approval comment required").max(2000),
@@ -280,7 +280,7 @@ export const bulkApproveRuns = createServerFn({ method: "POST" })
 
 export const bulkRejectRuns = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     z.object({
       runIds: z.array(z.string().uuid()).min(1, "Select at least one run").max(100),
       reason: z.string().trim().min(3, "Rejection reason required").max(2000),

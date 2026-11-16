@@ -26,7 +26,7 @@ export interface ExtractedPo {
 
 export const extractClientPo = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ file_path: z.string().min(1), bucket: z.string().default("documents"), mime: z.string().optional() }).parse)
+  .validator(z.object({ file_path: z.string().min(1), bucket: z.string().default("documents"), mime: z.string().optional() }).parse)
   .handler(async ({ data, context }): Promise<{ fields: ExtractedPo }> => {
     const apiKey = process.env.LOVABLE_API_KEY;
     if (!apiKey) throw new Error("AI gateway not configured (LOVABLE_API_KEY).");

@@ -48,7 +48,7 @@ async function logApproval(supabase: any, userId: string, p: {
 
 export const submitForReview = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { entity: Entity; id: string }) => d)
+  .validator((d: { entity: Entity; id: string }) => d)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await assertAnyRole(supabase, userId, ["super_admin", "admin", "tender_manager"]);
@@ -65,7 +65,7 @@ export const submitForReview = createServerFn({ method: "POST" })
 
 export const signApprovalStep = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: {
+  .validator((d: {
     entity: Entity; id: string; step_no: number; step_name: string;
     action: "signed" | "rejected"; comment?: string | null;
   }) => d)

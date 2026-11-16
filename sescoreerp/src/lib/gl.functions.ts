@@ -17,7 +17,7 @@ async function assertPeriodOpen(supabase: any, date: string) {
  */
 export const postPayrollToGL = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ run_id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ run_id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
 
@@ -74,7 +74,7 @@ export const postPayrollToGL = createServerFn({ method: "POST" })
  */
 export const postSalesInvoiceToGL = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ invoice_id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ invoice_id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { data: inv, error } = await supabase.from("gst_invoices")
@@ -125,7 +125,7 @@ export const postSalesInvoiceToGL = createServerFn({ method: "POST" })
  */
 export const postReceiptToGL = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ receipt_id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ receipt_id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { data: r, error } = await supabase.from("invoice_receipts")
@@ -167,7 +167,7 @@ export const postReceiptToGL = createServerFn({ method: "POST" })
  */
 export const postBillPaymentToGL = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ payment_id: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ payment_id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
     const { data: p, error } = await supabase.from("bill_payments")

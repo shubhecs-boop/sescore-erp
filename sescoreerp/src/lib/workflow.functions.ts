@@ -5,7 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 /** Start a workflow instance for an entity row using a registered definition code. */
 export const startWorkflow = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { code: string; entityType: string; entityId: string; context?: Record<string, unknown> }) =>
+  .validator((d: { code: string; entityType: string; entityId: string; context?: Record<string, unknown> }) =>
     z
       .object({
         code: z.string().min(1).max(64),
@@ -30,7 +30,7 @@ export const startWorkflow = createServerFn({ method: "POST" })
 /** Approve / reject the current step of a workflow instance. */
 export const advanceWorkflow = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { instanceId: string; action: "approve" | "reject"; comment?: string }) =>
+  .validator((d: { instanceId: string; action: "approve" | "reject"; comment?: string }) =>
     z
       .object({
         instanceId: z.string().uuid(),

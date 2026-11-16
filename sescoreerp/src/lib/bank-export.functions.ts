@@ -31,7 +31,7 @@ export const listApprovedRuns = createServerFn({ method: "GET" })
 
 export const getBankExportRows = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ runId: z.string().uuid() }).parse)
+  .validator(z.object({ runId: z.string().uuid() }).parse)
   .handler(async ({ data, context }) => {
     const { supabase } = context;
 
@@ -100,7 +100,7 @@ export const getBankExportRows = createServerFn({ method: "GET" })
 // Write an audit trail row when a bank file is downloaded.
 export const recordBankExport = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({
+  .validator(z.object({
     runId: z.string().uuid(),
     format: z.string().min(1).max(20),
     row_count: z.number().int().nonnegative(),

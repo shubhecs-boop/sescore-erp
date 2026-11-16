@@ -45,7 +45,7 @@ function computeTotalDays(start: string, end: string, sh: string | null | undefi
 
 export const applyLeave = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => ApplySchema.parse(d))
+  .validator((d) => ApplySchema.parse(d))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     // Verify ownership or HR/admin
@@ -144,7 +144,7 @@ export const applyLeave = createServerFn({ method: "POST" })
 
 export const decideLeave = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ leave_id: z.string().uuid(), decision: z.enum(["approved", "rejected"]) }).parse(d))
+  .validator((d) => z.object({ leave_id: z.string().uuid(), decision: z.enum(["approved", "rejected"]) }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);
@@ -213,7 +213,7 @@ export const decideLeave = createServerFn({ method: "POST" })
 
 export const seedAllBalances = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ year: z.number().int() }).parse(d))
+  .validator((d) => z.object({ year: z.number().int() }).parse(d))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);
