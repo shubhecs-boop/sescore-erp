@@ -9,7 +9,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ResponsiveTable } from "@/components/responsive-table";
 import { Drawer, DrawerContent, DrawerHeader, DrawerBody, DrawerFooter, DrawerTitle } from "@/components/detail-drawer";
-import { Plus, Pencil, MessageSquarePlus, KeyRound } from "lucide-react";
+import { Plus, Pencil, MessageSquarePlus, KeyRound, Upload } from "lucide-react";
+import { ImportDrawer } from "@/components/import/import-drawer";
+import { CLIENT_FIELDS, importClients } from "@/lib/crm-import";
+import { Can } from "@/components/role-gate";
 import { toast } from "sonner";
 import { ClientLoginDrawer } from "@/components/crm/client-login-drawer";
 import { useAuth } from "@/hooks/use-auth";
@@ -25,6 +28,7 @@ function ClientsPage() {
   const [intOpen, setIntOpen] = useState<Client|null>(null);
   const [intText, setIntText] = useState(""); const [intChan, setIntChan] = useState("call");
   const [loginFor, setLoginFor] = useState<Client | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
   const { isAdmin } = useAuth();
 
   const { data: clients = [], isLoading } = useQuery({
@@ -62,7 +66,16 @@ function ClientsPage() {
   return (
     <div>
       <PageHeader title="Clients" subtitle="Customer master with full interaction history."
-        action={<Button onClick={() => { setEdit({ name: "" }); setOpen(true); }}><Plus className="h-4 w-4 mr-2" />New client</Button>} />
+        action={<div className="flex flex-wrap gap-2">
+          <Can action="client.write"><Button variant="outline" onClick={() => setImportOpen(true)}><Upload className="h-4 w-4 mr-2" />Upload existing clients</Button></Can>
+          <Button onClick={() => { setEdit({ name: "" }); setOpen(true); }}><Plus className="h-4 w-4 mr-2" />New client</Button>
+        </div>} />
+
+      <ImportDrawer open={importOpen} onOpenChange={(o) => { setImportOpen(o); if (!o) qc.invalidateQueries({ queryKey: ["clients"] }); }}
+        title="Upload existing clients" templateName="clients-import-template.xlsx" fields={CLIENT_FIELDS}
+        description="Bring your customer master from Excel, Tally or another CRM. Clients with the same name or GSTIN as an existing one are skipped."
+        help="Tip: export the customer / party list from Tally or your old CRM as Excel. Columns don't need to match exactly; you can pick them on the next step."
+        onImport={importClients} />
 
       <ResponsiveTable rows={clients as Client[]} rowKey={(r) => r.id!} empty={isLoading ? "Loading…" : "No clients yet."}
         columns={[

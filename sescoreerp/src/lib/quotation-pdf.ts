@@ -16,6 +16,8 @@ export const BRANDING = {
 
 interface QLine {
   description: string;
+  specification?: string | null;
+  unit?: string | null;
   hsn_sac?: string | null;
   qty: number;
   rate: number;
@@ -131,9 +133,9 @@ export function generateQuotationPDF(quote: QQuote & { approval_status?: string 
     const igst = intra ? 0 : gst;
     return {
       no: i + 1,
-      description: l.description,
+      description: l.specification?.trim() ? `${l.description}\n${l.specification.trim()}` : l.description,
       hsn: l.hsn_sac ?? "",
-      qty: Number(l.qty),
+      qty: l.unit?.trim() ? `${Number(l.qty)} ${l.unit.trim()}` : Number(l.qty),
       rate: Number(l.rate),
       tax_rate: Number(l.tax_rate),
       taxable, cgst, sgst, igst,

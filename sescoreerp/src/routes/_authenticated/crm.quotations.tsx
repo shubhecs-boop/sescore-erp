@@ -18,6 +18,15 @@ import { ApprovalTrail } from "@/components/approval-trail";
 import { ChangeHistory } from "@/components/change-history";
 import { submitForReview } from "@/lib/approvals.functions";
 import { Can } from "@/components/role-gate";
+import { useAuth } from "@/hooks/use-auth";
+import { Upload } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { ImportDrawer } from "@/components/import/import-drawer";
+import { QuoteFileImport } from "@/components/crm/quote-file-import";
+import { matchClientId } from "@/components/crm/client-po-upload";
+import { QUOTE_FIELDS, importQuotations, loadPastLines, type PastLine } from "@/lib/crm-import";
+import { norm } from "@/lib/bulk-import";
+import type { ExtractedQuote } from "@/lib/quotation-import.functions";
 
 export const Route = createFileRoute("/_authenticated/crm/quotations")({ component: QuotationsPage });
 
@@ -30,7 +39,8 @@ const APPROVAL_TONE: Record<string, string> = {
 
 const STATUSES = ["draft", "sent", "accepted", "rejected", "expired"] as const;
 
-type Line = { id?: string; description: string; hsn_sac?: string; qty: number; rate: number; tax_rate: number; amount: number };
+type Line = { id?: string; description: string; specification?: string | null; hsn_sac?: string; unit?: string | null; qty: number; rate: number; tax_rate: number; amount: number };
+const blankLine = (): Line => ({ description: "", specification: "", unit: "Nos", qty: 1, rate: 0, tax_rate: 18, amount: 0 });
 
 function QuotationsPage() {
   const qc = useQueryClient();
@@ -38,6 +48,10 @@ function QuotationsPage() {
   const [editing, setEditing] = useState<any>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const submitFn = useServerFn(submitForReview);
+  const [importOpen, setImportOpen] = useState(false);
+  const { hasRole } = useAuth();
+  // Same roles the quotations / quotation_lines tables let write.
+  const canWrite = hasRole(["super_admin", "admin", "tender_manager"]);
 
   const { data: quotes = [] } = useQuery({
     queryKey: ["quotations"],
@@ -45,6 +59,35 @@ function QuotationsPage() {
   });
   const { data: clients = [] } = useQuery({ queryKey: ["clients-list"], queryFn: async () => (await supabase.from("clients").select("id,name").order("name")).data ?? [] });
   const { data: leads = [] } = useQuery({ queryKey: ["leads-list"], queryFn: async () => (await supabase.from("leads").select("id,company").order("company")).data ?? [] });
+
+  // Every line ever quoted, newest first: typing a known item fills its spec, HSN, unit and last rate.
+  const { data: pastLines = [] } = useQuery({ queryKey: ["quotation-past-lines"], queryFn: loadPastLines, staleTime: 5 * 60_000 });
+  const pastByName = useMemo(() => new Map((pastLines as PastLine[]).map((p) => [norm(p.description), p])), [pastLines]);
+  function setDescription(i: number, value: string) {
+    const n = [...lines];
+    const cur = n[i];
+    const past = pastByName.get(norm(value));
+    n[i] = past && !cur.specification && !cur.hsn_sac && !Number(cur.rate)
+      ? { ...cur, description: past.description, specification: past.specification ?? "", hsn_sac: past.hsn_sac ?? "", unit: past.unit ?? cur.unit, rate: past.rate, tax_rate: past.tax_rate || cur.tax_rate }
+      : { ...cur, description: value };
+    setLines(n);
+  }
+  function patchLine(i: number, patch: Partial<Line>) { const n = [...lines]; n[i] = { ...n[i], ...patch }; setLines(n); }
+
+  function openFromExtract(q: ExtractedQuote, fileName: string) {
+    const clientId = matchClientId(clients as any[], q.client_name);
+    setEditing({
+      quote_no: q.quote_no ?? `Q-${Date.now().toString().slice(-6)}`, title: q.title, status: "draft",
+      quote_date: q.quote_date ?? new Date().toISOString().slice(0, 10), valid_until: q.valid_until, terms: q.terms,
+      client_id: clientId,
+      notes: [`Imported from ${fileName}`, q.client_name && !clientId ? `Client: ${q.client_name}` : null].filter(Boolean).join("\n"),
+    });
+    setLines(q.lines.map((l) => ({
+      description: l.description, specification: l.specification ?? "", hsn_sac: l.hsn_sac ?? "", unit: l.unit ?? "Nos",
+      qty: l.qty ?? 1, rate: l.rate ?? 0, tax_rate: l.tax_rate ?? 18, amount: 0,
+    })));
+    setOpen(true);
+  }
 
   const totals = useMemo(() => {
     const sub = lines.reduce((s, l) => s + Number(l.qty) * Number(l.rate), 0);
@@ -54,7 +97,7 @@ function QuotationsPage() {
 
   function openNew() {
     setEditing({ quote_no: `Q-${Date.now().toString().slice(-6)}`, status: "draft", quote_date: new Date().toISOString().slice(0, 10) });
-    setLines([{ description: "", qty: 1, rate: 0, tax_rate: 18, amount: 0 }]);
+    setLines([blankLine()]);
     setOpen(true);
   }
 
@@ -83,6 +126,8 @@ function QuotationsPage() {
       const lineRows = lines.filter((l) => l.description.trim()).map((l, i) => ({
         quotation_id: id,
         description: l.description,
+        specification: l.specification?.trim() || null,
+        unit: l.unit?.trim() || null,
         hsn_sac: l.hsn_sac ?? null,
         qty: Number(l.qty),
         rate: Number(l.rate),
@@ -91,7 +136,7 @@ function QuotationsPage() {
         sort_order: i,
       }));
       if (lineRows.length) {
-        const { error } = await supabase.from("quotation_lines").insert(lineRows);
+        const { error } = await supabase.from("quotation_lines").insert(lineRows as any);
         if (error) throw error;
       }
     },
@@ -154,7 +199,21 @@ function QuotationsPage() {
 
   return (
     <div>
-      <PageHeader title="Quotations" subtitle="Customer quotes and proposals" action={<Button onClick={openNew}><Plus className="h-4 w-4 mr-1" /> New Quote</Button>} />
+      <PageHeader title="Quotations" subtitle="Customer quotes and proposals" action={<div className="flex flex-wrap gap-2">
+        {canWrite && <Button variant="outline" onClick={() => setImportOpen(true)}><Upload className="h-4 w-4 mr-1" /> Import quotes (Excel)</Button>}
+        {canWrite && <QuoteFileImport onExtracted={openFromExtract} />}
+        <Button onClick={openNew}><Plus className="h-4 w-4 mr-1" /> New Quote</Button>
+      </div>} />
+
+      <ImportDrawer open={importOpen} onOpenChange={(o) => { setImportOpen(o); if (!o) { qc.invalidateQueries({ queryKey: ["quotations"] }); qc.invalidateQueries({ queryKey: ["quotation-past-lines"] }); } }}
+        title="Import existing quotations" templateName="quotations-import-template.xlsx" fields={QUOTE_FIELDS}
+        templateRows={[
+          { quote_no: "SES/Q/2025/101", description: "Cat6 UTP cable", specification: "D-Link / Polycab, 23 AWG solid copper, LSZH, 305 m box", hsn_sac: "85444999", unit: "Mtr", qty: 610, rate: 32, tax_rate: 18 },
+          { quote_no: "SES/Q/2025/101", description: "Installation, testing & commissioning", specification: "Laying in existing conduit, termination, labelling, Fluke test report", hsn_sac: "998732", unit: "Job", qty: 1, rate: 18000, tax_rate: 18 },
+        ]}
+        description="One row per line item. Rows with the same Quote # become one quotation, so a past quote with 20 items is 20 rows. Quote numbers that already exist are skipped. Imported lines with their specifications are suggested when you type a matching item in a new quote."
+        help="Export your old quotes from Excel, Tally or your previous software. Put the quote number on every row of that quote."
+        onImport={importQuotations} />
 
       <div className="grid gap-3 mt-4">
         {(quotes as any[]).map((q) => (
@@ -256,21 +315,32 @@ function QuotationsPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <Label>Line Items</Label>
-                    <Button type="button" size="sm" variant="outline" disabled={isLocked} onClick={() => setLines([...lines, { description: "", qty: 1, rate: 0, tax_rate: 18, amount: 0 }])}>
+                    <Button type="button" size="sm" variant="outline" disabled={isLocked} onClick={() => setLines([...lines, blankLine()])}>
                       <Plus className="h-4 w-4 mr-1" /> Add Line
                     </Button>
                   </div>
+                  <datalist id="quote-past-lines">
+                    {(pastLines as PastLine[]).slice(0, 1000).map((p) => <option key={p.description} value={p.description} />)}
+                  </datalist>
                   <div className="space-y-2">
                     {lines.map((l, i) => (
-                      <div key={i} className="grid grid-cols-12 gap-2 items-center">
-                        <Input disabled={isLocked} className="col-span-5" placeholder="Description" value={l.description} onChange={(e) => { const n = [...lines]; n[i] = { ...l, description: e.target.value }; setLines(n); }} />
-                        <Input disabled={isLocked} className="col-span-2" placeholder="HSN/SAC" value={l.hsn_sac ?? ""} onChange={(e) => { const n = [...lines]; n[i] = { ...l, hsn_sac: e.target.value }; setLines(n); }} />
-                        <Input disabled={isLocked} className="col-span-1" type="number" value={l.qty} onChange={(e) => { const n = [...lines]; n[i] = { ...l, qty: Number(e.target.value) }; setLines(n); }} />
-                        <Input disabled={isLocked} className="col-span-2" type="number" placeholder="Rate" value={l.rate} onChange={(e) => { const n = [...lines]; n[i] = { ...l, rate: Number(e.target.value) }; setLines(n); }} />
-                        <Input disabled={isLocked} className="col-span-1" type="number" placeholder="Tax%" value={l.tax_rate} onChange={(e) => { const n = [...lines]; n[i] = { ...l, tax_rate: Number(e.target.value) }; setLines(n); }} />
-                        <Button type="button" size="icon" variant="ghost" disabled={isLocked} className="col-span-1" onClick={() => setLines(lines.filter((_, j) => j !== i))}>
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                      <div key={i} className="rounded-md border p-2 space-y-2">
+                        <div className="flex gap-2 items-start">
+                          <span className="text-xs text-muted-foreground pt-2.5 w-5 shrink-0 text-right">{i + 1}.</span>
+                          <Input disabled={isLocked} list="quote-past-lines" placeholder="Item (type to reuse a past item)" value={l.description} onChange={(e) => setDescription(i, e.target.value)} />
+                          <Button type="button" size="icon" variant="ghost" disabled={isLocked} className="shrink-0" onClick={() => setLines(lines.filter((_, j) => j !== i))} aria-label="Remove line">
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                        <Textarea disabled={isLocked} rows={2} className="ml-7 w-[calc(100%-1.75rem)] text-xs" placeholder="Specification: make, model, rating, size, standard, warranty…" value={l.specification ?? ""} onChange={(e) => patchLine(i, { specification: e.target.value })} />
+                        <div className="ml-7 grid grid-cols-6 gap-2">
+                          <label className="col-span-2 text-[10px] text-muted-foreground">HSN/SAC<Input disabled={isLocked} className="h-8" value={l.hsn_sac ?? ""} onChange={(e) => patchLine(i, { hsn_sac: e.target.value })} /></label>
+                          <label className="text-[10px] text-muted-foreground">Unit<Input disabled={isLocked} className="h-8" value={l.unit ?? ""} onChange={(e) => patchLine(i, { unit: e.target.value })} /></label>
+                          <label className="text-[10px] text-muted-foreground">Qty<Input disabled={isLocked} className="h-8" type="number" value={l.qty} onChange={(e) => patchLine(i, { qty: Number(e.target.value) })} /></label>
+                          <label className="text-[10px] text-muted-foreground">Rate<Input disabled={isLocked} className="h-8" type="number" value={l.rate} onChange={(e) => patchLine(i, { rate: Number(e.target.value) })} /></label>
+                          <label className="text-[10px] text-muted-foreground">GST %<Input disabled={isLocked} className="h-8" type="number" value={l.tax_rate} onChange={(e) => patchLine(i, { tax_rate: Number(e.target.value) })} /></label>
+                        </div>
+                        <div className="ml-7 text-right text-xs text-muted-foreground">Amount ₹{(Number(l.qty) * Number(l.rate)).toLocaleString("en-IN", { maximumFractionDigits: 2 })} + GST</div>
                       </div>
                     ))}
                   </div>

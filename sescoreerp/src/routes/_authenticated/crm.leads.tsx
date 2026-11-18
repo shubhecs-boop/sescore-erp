@@ -15,6 +15,11 @@ import { Plus, Trophy, X, ArrowRight, FileText, Building2, Compass, Zap, ShieldC
 import { toast } from "sonner";
 import { useNavigate } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
+import { Upload, Radio } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { ImportDrawer } from "@/components/import/import-drawer";
+import { LeadSourcesDrawer } from "@/components/crm/lead-sources-drawer";
+import { LEAD_FIELDS, importLeads } from "@/lib/crm-import";
 
 export const Route = createFileRoute("/_authenticated/crm/leads")({ component: LeadsPage });
 
@@ -44,7 +49,7 @@ export const SOURCE_TYPES = [
   { key: "social_media", label: "Social media" },
   { key: "referral", label: "Client referral" },
   { key: "tender_portal", label: "Tender portal (GeM / eProc)" },
-  { key: "website", label: "Website / IndiaMart" },
+  { key: "website", label: "Website / IndiaMART / JustDial" },
   { key: "walk_in", label: "Walk-in / cold call" },
   { key: "other", label: "Other" },
 ] as const;
@@ -58,6 +63,11 @@ function LeadsPage() {
   const [edit, setEdit] = useState<any>({ company: "", stage: "new", lead_type: "client" });
   const [type, setType] = useState<"all" | LeadType>("all");
   const [q, setQ] = useState("");
+  const [importOpen, setImportOpen] = useState(false);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const { hasRole } = useAuth();
+  // Same roles the leads table lets write (leads_w policy).
+  const canWrite = hasRole(["super_admin", "admin", "tender_manager"]);
 
   const { data: leads = [] } = useQuery({ queryKey: ["leads"], queryFn: async () => (await supabase.from("leads").select("*").order("updated_at", { ascending: false })).data ?? [] });
 
@@ -137,8 +147,20 @@ function LeadsPage() {
       <PageHeader
         title="Lead Pipeline"
         subtitle={current ? `${current.label} — click a card to advance the stage. Win = convert to client.` : "All lead categories — click a card to advance the stage. Win = convert to client."}
-        action={<Button onClick={openNew}><Plus className="h-4 w-4 mr-2" />New {current ? current.short.toLowerCase() : ""} lead</Button>}
+        action={<div className="flex flex-wrap gap-2">
+          {canWrite && <Button variant="outline" onClick={() => setSourcesOpen(true)}><Radio className="h-4 w-4 mr-2" />Lead sources</Button>}
+          {canWrite && <Button variant="outline" onClick={() => setImportOpen(true)}><Upload className="h-4 w-4 mr-2" />Bulk upload</Button>}
+          <Button onClick={openNew}><Plus className="h-4 w-4 mr-2" />New {current ? current.short.toLowerCase() : ""} lead</Button>
+        </div>}
       />
+
+      <ImportDrawer open={importOpen} onOpenChange={(o) => { setImportOpen(o); if (!o) { qc.invalidateQueries({ queryKey: ["leads"] }); qc.invalidateQueries({ queryKey: ["crm-kpis"] }); } }}
+        title="Bulk upload leads" templateName="leads-import-template.xlsx" fields={LEAD_FIELDS}
+        description={<>Upload leads from Excel or CSV: exports from IndiaMART, JustDial, Facebook / Instagram / LinkedIn lead forms, exhibitions or your old CRM. Leads whose phone or email already exists are skipped.{current ? <> Rows without a lead type go to <b>{current.label}</b>.</> : null}</>}
+        help="Lead type and source type accept plain words (e.g. Architect, MEP, Facebook, IndiaMART, Referral). Values like 4.5L or 1.2 Cr are understood."
+        onImport={(rows, progress) => importLeads(rows, progress, { leadTypes: LEAD_TYPES, sourceTypes: SOURCE_TYPES, defaultLeadType: type === "all" ? "client" : type })} />
+
+      <LeadSourcesDrawer open={sourcesOpen} onOpenChange={(o) => { setSourcesOpen(o); if (!o) qc.invalidateQueries({ queryKey: ["leads"] }); }} leadTypes={LEAD_TYPES} />
 
       {!hasTypeColumn && (
         <Card className="mb-4 border-amber-500/40 bg-amber-500/5">

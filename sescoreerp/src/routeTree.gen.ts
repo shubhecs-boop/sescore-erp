@@ -236,6 +236,7 @@ import { Route as ApiPublicHooksReportsRunRouteImport } from './routes/api/publi
 import { Route as ApiPublicHooksScanOverdueInvoicesRouteImport } from './routes/api/public/hooks/scan-overdue-invoices'
 import { Route as ApiPublicHooksScrapeTendersRouteImport } from './routes/api/public/hooks/scrape-tenders'
 import { Route as ApiPublicHooksWorkflowEscalateRouteImport } from './routes/api/public/hooks/workflow-escalate'
+import { Route as ApiPublicHooksLeadIntakeTokenRouteImport } from './routes/api/public/hooks/lead-intake.$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -1531,6 +1532,12 @@ const ApiPublicHooksWorkflowEscalateRoute =
     path: '/api/public/hooks/workflow-escalate',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicHooksLeadIntakeTokenRoute =
+  ApiPublicHooksLeadIntakeTokenRouteImport.update({
+    id: '/api/public/hooks/lead-intake/$token',
+    path: '/api/public/hooks/lead-intake/$token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1759,6 +1766,7 @@ export interface FileRoutesByFullPath {
   '/hrms/leave/': typeof AuthenticatedHrmsLeaveIndexRoute
   '/hrms/payroll/': typeof AuthenticatedHrmsPayrollIndexRoute
   '/projects/$projectId/': typeof AuthenticatedProjectsProjectIdIndexRoute
+  '/api/public/hooks/lead-intake/$token': typeof ApiPublicHooksLeadIntakeTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1972,6 +1980,7 @@ export interface FileRoutesByTo {
   '/hrms/leave': typeof AuthenticatedHrmsLeaveIndexRoute
   '/hrms/payroll': typeof AuthenticatedHrmsPayrollIndexRoute
   '/projects/$projectId': typeof AuthenticatedProjectsProjectIdIndexRoute
+  '/api/public/hooks/lead-intake/$token': typeof ApiPublicHooksLeadIntakeTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -2202,6 +2211,7 @@ export interface FileRoutesById {
   '/_authenticated/hrms/leave/': typeof AuthenticatedHrmsLeaveIndexRoute
   '/_authenticated/hrms/payroll/': typeof AuthenticatedHrmsPayrollIndexRoute
   '/_authenticated/projects/$projectId/': typeof AuthenticatedProjectsProjectIdIndexRoute
+  '/api/public/hooks/lead-intake/$token': typeof ApiPublicHooksLeadIntakeTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -2432,6 +2442,7 @@ export interface FileRouteTypes {
     | '/hrms/leave/'
     | '/hrms/payroll/'
     | '/projects/$projectId/'
+    | '/api/public/hooks/lead-intake/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -2645,6 +2656,7 @@ export interface FileRouteTypes {
     | '/hrms/leave'
     | '/hrms/payroll'
     | '/projects/$projectId'
+    | '/api/public/hooks/lead-intake/$token'
   id:
     | '__root__'
     | '/'
@@ -2874,6 +2886,7 @@ export interface FileRouteTypes {
     | '/_authenticated/hrms/leave/'
     | '/_authenticated/hrms/payroll/'
     | '/_authenticated/projects/$projectId/'
+    | '/api/public/hooks/lead-intake/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -2895,6 +2908,7 @@ export interface RootRouteChildren {
   ApiPublicHooksScanOverdueInvoicesRoute: typeof ApiPublicHooksScanOverdueInvoicesRoute
   ApiPublicHooksScrapeTendersRoute: typeof ApiPublicHooksScrapeTendersRoute
   ApiPublicHooksWorkflowEscalateRoute: typeof ApiPublicHooksWorkflowEscalateRoute
+  ApiPublicHooksLeadIntakeTokenRoute: typeof ApiPublicHooksLeadIntakeTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -4488,6 +4502,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksWorkflowEscalateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/lead-intake/$token': {
+      id: '/api/public/hooks/lead-intake/$token'
+      path: '/api/public/hooks/lead-intake/$token'
+      fullPath: '/api/public/hooks/lead-intake/$token'
+      preLoaderRoute: typeof ApiPublicHooksLeadIntakeTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -5311,6 +5332,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiPublicHooksScanOverdueInvoicesRoute,
   ApiPublicHooksScrapeTendersRoute: ApiPublicHooksScrapeTendersRoute,
   ApiPublicHooksWorkflowEscalateRoute: ApiPublicHooksWorkflowEscalateRoute,
+  ApiPublicHooksLeadIntakeTokenRoute: ApiPublicHooksLeadIntakeTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
