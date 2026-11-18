@@ -33,7 +33,7 @@ function HSEQualityDashboard() {
         supabase.from("hse_incidents").select("id,severity,status,project_id,occurred_at,description").gte("occurred_at", since30).limit(500),
         supabase.from("qa_ncrs").select("id,severity,status,project_id,raised_at,target_close_date").limit(500),
         supabase.from("qa_inspections").select("id,status,project_id,performed_at").gte("performed_at", since30).limit(500),
-        supabase.from("hse_toolbox_talks").select("id,project_id,talk_date,attendee_count").gte("talk_date", since30Date).limit(500),
+        supabase.from("hse_toolbox_talks").select("id,project_id,talk_date,attendees").gte("talk_date", since30Date).limit(500),
         supabase.from("hse_permits").select("id,status,valid_to,project_id").limit(500),
         supabase.from("projects").select("id,name").eq("status", "active").order("name").limit(50),
       ]);

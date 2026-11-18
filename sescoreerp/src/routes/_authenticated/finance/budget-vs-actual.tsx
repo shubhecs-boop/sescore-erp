@@ -46,7 +46,7 @@ function BudgetVsActualPage() {
       // Material/subcontract via vendor_invoices (po -> project)
       const { data: bills } = await supabase
         .from("vendor_invoices")
-        .select("total_amount, purchase_orders!inner(project_id, category)")
+        .select("total_amount, purchase_orders!inner(project_id)")
         .eq("purchase_orders.project_id", projectId);
       // Labour from sc_ra_bills (subcontractor RA bills tied to project)
       const { data: scBills } = await supabase

@@ -54,10 +54,10 @@ function TransfersPage() {
   async function load() {
     const [{ data: t }, { data: eq }, { data: pr }, { data: wh }] = await Promise.all([
       supabase.from("equipment_transfers")
-        .select("*,equipment(code,name,current_status,home_warehouse_id),from_project:projects!equipment_transfers_from_project_id_fkey(code,name),to_project:projects!equipment_transfers_to_project_id_fkey(code,name),from_warehouse:warehouses!equipment_transfers_from_warehouse_id_fkey(code,name),to_warehouse:warehouses!equipment_transfers_to_warehouse_id_fkey(code,name)")
+        .select("*,equipment(code,name,current_status,home_warehouse_id),from_project:projects!equipment_transfers_from_project_id_fkey(code:project_code,name),to_project:projects!equipment_transfers_to_project_id_fkey(code:project_code,name),from_warehouse:warehouses!equipment_transfers_from_warehouse_id_fkey(code,name),to_warehouse:warehouses!equipment_transfers_to_warehouse_id_fkey(code,name)")
         .order("created_at", { ascending: false }).limit(200),
       supabase.from("equipment").select("id,code,name,home_warehouse_id,current_status").order("code"),
-      supabase.from("projects").select("id,code,name").order("code"),
+      supabase.from("projects").select("id,code:project_code,name").order("project_code"),
       supabase.from("warehouses").select("id,code,name").eq("is_active", true).order("code"),
     ]);
     setItems(t || []);
@@ -112,7 +112,7 @@ function TransfersPage() {
     toast.success(`Transfer ${status}`);
     // Re-fetch only the touched row + its audit, not the whole list
     const { data: fresh } = await supabase.from("equipment_transfers")
-      .select("*,equipment(code,name,current_status,home_warehouse_id),from_project:projects!equipment_transfers_from_project_id_fkey(code,name),to_project:projects!equipment_transfers_to_project_id_fkey(code,name),from_warehouse:warehouses!equipment_transfers_from_warehouse_id_fkey(code,name),to_warehouse:warehouses!equipment_transfers_to_warehouse_id_fkey(code,name)")
+      .select("*,equipment(code,name,current_status,home_warehouse_id),from_project:projects!equipment_transfers_from_project_id_fkey(code:project_code,name),to_project:projects!equipment_transfers_to_project_id_fkey(code:project_code,name),from_warehouse:warehouses!equipment_transfers_from_warehouse_id_fkey(code,name),to_warehouse:warehouses!equipment_transfers_to_warehouse_id_fkey(code,name)")
       .eq("id", t.id).single();
     if (fresh) {
       setItems((prev) => prev.map((x) => (x.id === t.id ? fresh : x)));

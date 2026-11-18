@@ -57,7 +57,7 @@ function MaintReportPage() {
       const [{ data: eq }, { data: vd }, { data: pr }] = await Promise.all([
         supabase.from("equipment").select("id,code,name,category").order("code"),
         supabase.from("vendors").select("id,name").order("name"),
-        supabase.from("projects").select("id,code,name").order("code"),
+        supabase.from("projects").select("id,code:project_code,name").order("project_code"),
       ]);
       setEquipment(eq || []);
       setVendors(vd || []);

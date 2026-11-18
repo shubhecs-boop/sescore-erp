@@ -128,8 +128,8 @@ function WeeklyDigest() {
         // Finance KPIs
         supabase.from("gst_invoices").select("total").gte("invoice_date", ws).lte("invoice_date", we),
         supabase.from("gst_invoices").select("total").gte("invoice_date", pws).lte("invoice_date", pwe),
-        supabase.from("invoice_receipts").select("amount").gte("payment_date", ws).lte("payment_date", we),
-        supabase.from("invoice_receipts").select("amount").gte("payment_date", pws).lte("payment_date", pwe),
+        supabase.from("invoice_receipts").select("amount").gte("receipt_date", ws).lte("receipt_date", we),
+        supabase.from("invoice_receipts").select("amount").gte("receipt_date", pws).lte("receipt_date", pwe),
         supabase.from("vendor_invoices").select("total_amount").gte("invoice_date", ws).lte("invoice_date", we),
         supabase.from("vendor_invoices").select("total_amount").gte("invoice_date", pws).lte("invoice_date", pwe),
         supabase.from("bill_payments").select("amount").gte("payment_date", ws).lte("payment_date", we),
