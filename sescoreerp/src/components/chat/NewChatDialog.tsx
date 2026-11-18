@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -18,6 +18,9 @@ export function NewChatDialog({ mode, onClose, onCreated }: { mode: "direct" | "
   const { user } = useAuth();
   const navigate = useNavigate();
   const createConversation = useServerFn(createChatConversation);
+  // A double-click fires create() twice before `busy` re-renders the button,
+  // which made two direct chats with the same person.
+  const creatingRef = useRef(false);
   const [people, setPeople] = useState<ProfileLite[]>([]);
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<Set<string>>(new Set());
@@ -47,6 +50,8 @@ export function NewChatDialog({ mode, onClose, onCreated }: { mode: "direct" | "
     if (!user) return;
     if (picked.size === 0) { toast.error("Pick at least one person"); return; }
     if (mode === "group" && !name.trim()) { toast.error("Group name required"); return; }
+    if (creatingRef.current) return;
+    creatingRef.current = true;
     setBusy(true);
     try {
       // Created server-side: RLS blocks the creator from adding members before
@@ -57,6 +62,7 @@ export function NewChatDialog({ mode, onClose, onCreated }: { mode: "direct" | "
     } catch (e: any) {
       toast.error(e?.message ?? "Failed to create chat");
     } finally {
+      creatingRef.current = false;
       setBusy(false);
     }
   };

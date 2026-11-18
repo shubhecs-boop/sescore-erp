@@ -48,6 +48,12 @@ export const createUserAccount = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context.userId);
 
+    // New staff join the creating admin's company. handle_new_user reads it from
+    // app_metadata (service-role only) so colleagues can see each other's profiles.
+    const { data: adminProfile } = await supabaseAdmin
+      .from("profiles").select("company_id").eq("id", context.userId).maybeSingle();
+    const companyId = adminProfile?.company_id ?? null;
+
     // Phone goes on the auth user too so the employee can sign in with mobile OTP.
     const phone = toE164(data.phone);
     const { data: created, error: createErr } = await supabaseAdmin.auth.admin.createUser({
@@ -56,6 +62,7 @@ export const createUserAccount = createServerFn({ method: "POST" })
       email_confirm: true,
       ...(phone ? { phone, phone_confirm: true } : {}),
       user_metadata: { full_name: data.full_name, employee_code: data.employee_code ?? null },
+      ...(companyId ? { app_metadata: { company_id: companyId } } : {}),
     });
     if (createErr) throw new Error(createErr.message);
     const newUserId = created.user!.id;

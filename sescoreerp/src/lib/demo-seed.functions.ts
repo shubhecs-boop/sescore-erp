@@ -22,6 +22,9 @@ export const seedDemoAccounts = createServerFn({ method: "POST" })
       throw new Error("Demo seeding is disabled. Set ALLOW_DEMO_SEED=true on non-production environments to enable.");
     }
     const results: { email: string; status: "created" | "reset" | "error"; error?: string }[] = [];
+    const { data: adminProfile } = await supabaseAdmin
+      .from("profiles").select("company_id").eq("id", context.userId).maybeSingle();
+    const companyId = adminProfile?.company_id ?? null;
 
     for (const acc of DEMO_ACCOUNTS) {
       try {
@@ -49,6 +52,7 @@ export const seedDemoAccounts = createServerFn({ method: "POST" })
             password: acc.password,
             email_confirm: true,
             user_metadata: { full_name: acc.full_name },
+            ...(companyId ? { app_metadata: { company_id: companyId } } : {}),
           });
           if (createErr) throw new Error(createErr.message);
           userId = created.user!.id;

@@ -46,8 +46,8 @@ function Page() {
   const create = useMutation({
     mutationFn: async () => {
       if (!f.vendor_id) throw new Error("Select vendor");
-      const total_score = (Number(f.quality_score) + Number(f.delivery_score) + Number(f.price_score) + Number(f.compliance_score)) / 4;
-      const { error } = await supabase.from("vendor_scorecards").insert({ ...f, total_score } as any);
+      // total_score is a generated column (average of the four scores); the DB computes it.
+      const { error } = await supabase.from("vendor_scorecards").insert({ ...f } as any);
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Saved"); setOpen(false); qc.invalidateQueries({ queryKey: ["vendor_scorecards"] }); },
