@@ -1,0 +1,2758 @@
+%PDF-1.3
+%∫ﬂ¨‡
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 13930
+>>
+stream
+0.200025 w
+0 G
+BT
+/F2 10 Tf
+11.5 TL
+0.882 0.145 0.169 rg
+48. 781.8899999999999864 Td
+(SESCORE ERP) Tj
+ET
+BT
+/F2 20 Tf
+23. TL
+0.169 0.169 0.176 rg
+48. 763.8899999999999864 Td
+(Change Log ó Projects Module & Fixes) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.42 0.447 0.502 rg
+48. 737.8899999999999864 Td
+(Complete record of changes made 22ñ24 October 2026  ∑  Production: https://sescoreerp.vercel.app) Tj
+ET
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 708.1599999999999682 Td
+(Overview) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+48. 690.1599999999999682 Td
+(Over three days the Projects module was rebuilt from a basic list into a role-aware project control dashboard with) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+48. 677.0499999999999545 Td
+(built-in guidance \(help text, guided tour, English/Hindi, glossary\), and one pre-existing production bug on the Inbox) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+48. 663.9399999999999409 Td
+(page was fixed. Seven production deployments were made; each was type-checked against a baseline before release.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+48. 650.8299999999999272 Td
+(All dashboard figures are calculated from live ERP records ó no mock data.) Tj
+ET
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 623.7199999999999136 Td
+(Deployments) Tj
+ET
+0. G
+0.200025 w
+0. G
+0.200025 w
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+48. 605.7199999999999136 20. -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+52.5 593.9099999999998545 Td
+(#) Tj
+ET
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+68. 605.7199999999999136 40. -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+72.5 593.9099999999998545 Td
+(Date) Tj
+ET
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+108. 605.7199999999999136 329.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+112.5 593.9099999999998545 Td
+(What went live) Tj
+ET
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+437.2799999999999727 605.7199999999999136 110. -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+441.7799999999999727 593.9099999999998545 Td
+(Deployment) Tj
+ET
+0. G
+0.200025 w
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 586.8299999999999272 20. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 575.0199999999999818 Td
+(1) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+68. 586.8299999999999272 40. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+72.5 575.0199999999999818 Td
+(22 Oct) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+108. 586.8299999999999272 329.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+112.5 575.0199999999999818 Td
+(New Projects list, project header, dashboard overview, Create/Edit project form,) Tj
+T* (Project Report PDF, Director access) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+437.2799999999999727 586.8299999999999272 110. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+441.7799999999999727 575.0199999999999818 Td
+(sescoreerp-k18s7q9t7) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 558.0499999999999545 20. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 546.2400000000000091 Td
+(2) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+68. 558.0499999999999545 40. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+72.5 546.2400000000000091 Td
+(22 Oct) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+108. 558.0499999999999545 329.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+112.5 546.2400000000000091 Td
+(UI fixes: label wrapping, chart colours \(oklch\), legend layout, empty states, 'Not) Tj
+T* (started' health, Getting-started card) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+437.2799999999999727 558.0499999999999545 110. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+441.7799999999999727 546.2400000000000091 Td
+(sescoreerp-bp1nf0l12) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 529.2699999999999818 20. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 517.4600000000000364 Td
+(3) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+68. 529.2699999999999818 40. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+72.5 517.4600000000000364 Td
+(22 Oct) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+108. 529.2699999999999818 329.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+112.5 517.4600000000000364 Td
+(KPI grid \(7 columns\), compact site strip for Admin/PM, Work Items legend) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+437.2799999999999727 529.2699999999999818 110. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+441.7799999999999727 517.4600000000000364 Td
+(sescoreerp-7ecpn44bg) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 510.3799999999999955 20. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 498.5699999999999932 Td
+(4) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+68. 510.3799999999999955 40. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+72.5 498.5699999999999932 Td
+(22 Oct) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+108. 510.3799999999999955 329.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+112.5 498.5699999999999932 Td
+(Alignment: single-line labels, top-aligned tiles, smaller donuts, ring track colour) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+437.2799999999999727 510.3799999999999955 110. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+441.7799999999999727 498.5699999999999932 Td
+(sescoreerp-bnujpw49m) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 491.4900000000000091 20. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 479.6800000000000068 Td
+(5) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+68. 491.4900000000000091 40. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+72.5 479.6800000000000068 Td
+(22 Oct) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+108. 491.4900000000000091 329.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+112.5 479.6800000000000068 Td
+(Help tooltips \(EN+HI\), next-step buttons on empty cards, action/risk suggestions,) Tj
+T* ('Today for you' strip) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+437.2799999999999727 491.4900000000000091 110. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+441.7799999999999727 479.6800000000000068 Td
+(sescoreerp-niy5bqopm) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 462.7100000000000364 20. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 450.9000000000000341 Td
+(6) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+68. 462.7100000000000364 40. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+72.5 450.9000000000000341 Td
+(22 Oct) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+108. 462.7100000000000364 329.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+112.5 450.9000000000000341 Td
+(Guided tour, English/Hindi toggle, Glossary page, Hindi AI prompts, Glossary in) Tj
+T* (sidebar) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+437.2799999999999727 462.7100000000000364 110. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+441.7799999999999727 450.9000000000000341 Td
+(sescoreerp-ojasgm4f6) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 433.9300000000000637 20. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 422.1200000000000614 Td
+(7) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+68. 433.9300000000000637 40. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+72.5 422.1200000000000614 Td
+(24 Oct) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+108. 433.9300000000000637 329.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+112.5 422.1200000000000614 Td
+(Bug fix: Inbox \(/notifications\) page crash ó duplicate realtime channel) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+437.2799999999999727 433.9300000000000637 110. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+441.7799999999999727 422.1200000000000614 Td
+(sescoreerp-6bo45ijq2) Tj
+ET
+0. G
+0.200025 w
+0.78 G
+0. w
+0. G
+0.200025 w
+0. G
+0.200025 w
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 395.0400000000000773 Td
+(1. Projects list  \(/projects\)) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 377.0400000000000773 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 377.0400000000000773 Td
+(New project button and form drawer ó name, code \(auto-suggested\), client, status, contract value, start / planned) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 363.9300000000000637 Td
+(completion, location, project manager, linked tender; validation \(name required, end after start\); company_id set) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 350.82000000000005 Td
+(automatically. There was previously no way to create a project in the app.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 335.2100000000000364 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 335.2100000000000364 Td
+(Edit the same form from the project header \(Edit project\).) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 319.6000000000000227 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 319.6000000000000227 Td
+(Role-based KPI row: Total / Active / At risk / Delayed for everyone; Order book / Billed / Collected / Outstanding for) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 306.4900000000000091 Td
+(Admin, Director, PM, Accounts; Manpower today / Open snags / Open RFIs / DSR missing today for Site) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 293.3799999999999955 Td
+(Engineers.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 277.7699999999999818 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 277.7699999999999818 Td
+(Health badge per project \(Not started / On Track / At Risk / Delayed\) from schedule slip, late milestones and) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 264.6599999999999682 Td
+(overdue payments.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 249.0499999999999545 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 249.0499999999999545 Td
+(Search \(name, code, client, location, PM\) and status filter; banner for projects past their end date; empty state with) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 235.9399999999999409 Td
+(Create project.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 220.3299999999999272 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 220.3299999999999272 Td
+(Columns adapt by role \(contract & billing for finance; site-today for site\); whole row clickable.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 204.7199999999999136 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 204.7199999999999136 Td
+(Fix: status badge used wrong keys \(in_progress / cancelled\) ó now matches the real enum \(planning, active,) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 191.6099999999999 Td
+(on_hold, completed, closed\).) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 175.9999999999998863 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 175.9999999999998863 Td
+(EN / Hindi toggle and Glossary button in the page header; \(i\) help on KPI tiles.) Tj
+ET
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 148.3899999999998727 Td
+(2. Project page header & tabs  \(/projects/:id\)) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 130.3899999999998727 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 130.3899999999998727 Td
+( H e a d e r :   n a m e ,   s t a t u s   b a d g e ,   h e a l t h   p i l l ,   c o d e ,   c l i e n t ,   l o c a t i o n ,   p r o j e c t   m a n a g e r ,   s t a r t  !í   p l a n n e d   c o m p l e t i o n ,   r o l e) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 117.279999999999859 Td
+(lens badge with \(i\).) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 101.6699999999998454 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 101.6699999999998454 Td
+(Actions: Back, EN/HI toggle, Help \(Take a tour ∑ Glossary\), Edit project, Site report, Documents, Add milestone,) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 88.5599999999998317 Td
+(Project report \(PDF\).) Tj
+ET
+0.88 0.15 0.17 rg
+0. 841.8899999999999864 595.2799999999999727 -14. re
+f
+0.9 0.91 0.92 RG
+48. 40. m
+547.2799999999999727 40. l
+S
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.42 0.447 0.502 rg
+48. 26. Td
+(SESCORE ERP  ∑  Change Log  ∑  22ñ24 October 2026) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.42 0.447 0.502 rg
+506.6399999999999864 26. Td
+(Page 1 of 4) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 12243
+>>
+stream
+0.200025 w
+0. G
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 781.8899999999999864 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 781.8899999999999864 Td
+(Tabs filtered by role ó Executive/PM: all 12; Finance: Overview, Cockpit, Milestones, Work Orders, EVM, RA Bills,) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 768.7799999999999727 Td
+(SC RA Bills, Back-charges, Retention; Site: Overview, Milestones, Site Reports, Gallery; Viewer: Overview,) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 755.6699999999999591 Td
+(Milestones, Gallery.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 740.0599999999999454 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 740.0599999999999454 Td
+(One shared data fetch \(project-bundle\) for header and overview ó no duplicate queries; 30-second cache.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 724.4500000000000455 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 724.4500000000000455 Td
+(Project Status Report PDF: schedule, commercial \(role-gated\), site summary, milestones, management actions, risk) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 711.3399999999999181 Td
+(register.) Tj
+ET
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 683.7300000000000182 Td
+(3. Dashboard overview  \(/projects/:id ó Overview tab\)) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.169 0.169 0.176 rg
+48. 661.7300000000000182 Td
+(Data layer \(src/lib/project-dashboard.ts\)) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 647.7300000000000182 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 647.7300000000000182 Td
+(fetchProjectBundle\(\): one parallel fetch of ~28 project-scoped tables ó milestones, RA bills, GST invoices,) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 634.6199999999998909 Td
+(budgets, purchase orders, vendor invoices \(via PO\), SC RA bills, back-charges, fuel logs, expense claims, party) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 621.5099999999999909 Td
+(advances, daily site reports, DPR entries, snags, RFIs, NCRs, QA inspections, HSE incidents, permits, toolbox) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 608.3999999999998636 Td
+(talks, work orders, stores & purchase indents, analytics alerts, EVM snapshots, drawings, handover, sites, PM) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 595.2899999999999636 Td
+(profile. Each query fails soft \(empty\) so RLS-restricted roles never crash the page.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 579.6799999999998363 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 579.6799999999998363 Td
+(computeProjectMetrics\(\): contract / budget / actual \(material + subcontract + equipment + other\) / committed \(open) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 566.5699999999999363 Td
+( P O s  "   i n v o i c e d \)   /   r e m a i n i n g ;   b i l l i n g   % ,   c o l l e c t i o n   % ,   r e t e n t i o n ,   m o b i l i z a t i o n ;   p h y s i c a l   v s   t i m e   p r o g r e s s ,   d a y s) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 553.459999999999809 Td
+(remaining, health; weighted milestone split; planned-vs-actual monthly trend; budget vs actual by cost head; work) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 540.3499999999999091 Td
+(items by stage; manpower \(latest, 7-day avg, series\); DSR pending/missing; open snags / RFIs / NCRs / incidents /) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 527.2399999999997817 Td
+(permits / QA pass; subcontract and procurement ledgers; auto Management Actions; auto Risk Register \(probability) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 514.1299999999998818 Td
+(◊ impact\); commercial activity feed; site timeline.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 498.5199999999998113 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 498.5199999999998113 Td
+( r e s o l v e P r o j e c t V i e w \( r o l e s \)  !í   e x e c   /   p m   /   f i n a n c e   /   s i t e   /   v i e w e r ;   c a n S e e \( v i e w ,   s e c t i o n \)   c o n t r o l s   e v e r y   c a r d ;) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 485.4099999999997976 Td
+(categoriesFor\(view\) filters actions, risks and activity.) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.169 0.169 0.176 rg
+48. 461.799999999999784 Td
+(Sections \(top to bottom\)) Tj
+ET
+0. G
+0.200025 w
+0. G
+0.200025 w
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+48. 447.799999999999784 120. -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+52.5 435.9899999999997817 Td
+(Section) Tj
+ET
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+168. 447.799999999999784 379.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+172.5 435.9899999999997817 Td
+(Content) Tj
+ET
+0. G
+0.200025 w
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 428.9099999999997976 120. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 417.0999999999997954 Td
+(Getting started \(Admin/PM\)) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+168. 428.9099999999997976 379.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 417.0999999999997954 Td
+(6 setup chips ó dates, contract value, PM \(open Edit drawer\), milestones, budget lines, first DSR) Tj
+T* (\(jump to tab\); progress bar; hides at 6/6) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 400.1299999999998249 120. -38.6699999999999946 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 388.3199999999998226 Td
+(Today for you) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+168. 400.1299999999998249 379.2799999999999727 -38.6699999999999946 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 388.3199999999998226 Td
+(Role-specific one-liner with links: site \(DSR filed?, RFIs, snags, NCRs, expiring permits\); finance) Tj
+T* (\(overdue, RA bills pending, SC bills to certify, collection %\); exec/PM \(health sentence, top action,) Tj
+T* (next milestone\)) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 361.459999999999809 120. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 349.6499999999998067 Td
+(Money KPIs) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+168. 361.459999999999809 379.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 349.6499999999998067 Td
+(Contract Value ∑ Approved Budget ∑ Actual Expense ∑ Committed Cost ∑ Remaining ∑ Billing ring ∑) Tj
+T* (Collection ring \(7 columns\)) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 332.6799999999998363 120. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 320.8699999999998909 Td
+(Site KPIs) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+168. 332.6799999999998363 379.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 320.8699999999998909 Td
+(Site Engineer: 8 full tiles \(4◊2\). Admin/PM: compact 8-item strip. Manpower, DSR to approve,) Tj
+T* (Snags, RFIs, NCRs, HSE incidents, Active permits, QA pass rate) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 303.8999999999998636 120. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 292.0899999999999181 Td
+(Row 2) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+168. 303.8999999999998636 379.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 292.0899999999999181 Td
+(Project Progress donut ∑ Budget vs Actual \(or Manpower chart for site / Schedule for viewer\) ∑) Tj
+T* (Progress Trend ∑ Project Details) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 275.1199999999998909 120. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 263.3099999999999454 Td
+(Row 3) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+168. 275.1199999999998909 379.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 263.3099999999999454 Td
+(Management Actions ∑ Milestones ∑ Work Items donut \(or Billing & Collections for finance\) ∑ Risk) Tj
+T* (Register) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 246.3399999999999181 120. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 234.5299999999999727 Td
+(Row 4) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+168. 246.3399999999999181 379.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 234.5299999999999727 Td
+(Project Timeline \(site events\) ∑ Recent Activity \(commercial\) ∑ AI Project Assistant) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 227.4499999999999318 120. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 215.6399999999999864 Td
+(Row 5) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+168. 227.4499999999999318 379.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 215.6399999999999864 Td
+(Subcontractors ∑ Procurement ∑ HSE & Quality \(role-dependent\)) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 208.5599999999999454 120. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 196.75 Td
+(Row 6) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+168. 208.5599999999999454 379.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+172.5 196.75 Td
+(Site Registers: Site Reports / Snags / RFIs / NCRs tabs \(kept from the old overview, plus NCRs\)) Tj
+ET
+0. G
+0.200025 w
+0.78 G
+0. w
+0. G
+0.200025 w
+0. G
+0.200025 w
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.169 0.169 0.176 rg
+48. 173.6699999999999591 Td
+(Charts & UI details) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 159.6699999999999591 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 159.6699999999999591 Td
+(Recharts donuts, bars and lines; theme tokens referenced as var\(--x\) \(the theme is oklch, so hsl\(var\(--x\)\) rendered) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 146.5599999999999454 Td
+(black ó fixed\).) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 130.9499999999999318 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 130.9499999999999318 Td
+(Empty states never dead-end: each shows guidance plus a next-step button \(Add milestones, Set project dates,) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 117.8399999999999181 Td
+(File a site report, Add budget lines\).) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 102.2299999999999045 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 102.2299999999999045 Td
+(Charts hide when there is nothing to plot \(all-zero budget, fewer than 2 trend months\).) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 86.6199999999998909 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 86.6199999999998909 Td
+(KPI tiles: single-line labels, top-aligned icon/text so values line up; donuts sized for 4-column cards at 125% zoom;) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 73.5099999999998772 Td
+(legends use nowrap + tabular numbers.) Tj
+ET
+0.88 0.15 0.17 rg
+0. 841.8899999999999864 595.2799999999999727 -14. re
+f
+0.9 0.91 0.92 RG
+48. 40. m
+547.2799999999999727 40. l
+S
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.42 0.447 0.502 rg
+48. 26. Td
+(SESCORE ERP  ∑  Change Log  ∑  22ñ24 October 2026) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.42 0.447 0.502 rg
+506.6399999999999864 26. Td
+(Page 2 of 4) Tj
+ET
+endstream
+endobj
+7 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 8 0 R
+>>
+endobj
+8 0 obj
+<<
+/Length 12156
+>>
+stream
+0.200025 w
+0. G
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 781.8899999999999864 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 781.8899999999999864 Td
+(Health states: Not started \(planning / before start\), On Track, At Risk, Delayed, Completed ó shared style map) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 768.7799999999999727 Td
+(used on list, header and details.) Tj
+ET
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 741.1699999999999591 Td
+(4. Guidance & usability) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 723.1699999999999591 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 723.1699999999999591 Td
+(Help tooltips \(src/lib/project-help.ts, help-tip.tsx\): 45 keys, each one sentence in English and Hinglish; shown on) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 710.0599999999999454 Td
+(hover and tap; language order follows the EN/HI toggle. Placed on every KPI, card title, ledger row and the role) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 696.9500000000000455 Td
+(badge.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 681.3399999999999181 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 681.3399999999999181 Td
+( A c t i o n   n e x t   s t e p s   a n d   r i s k   m i t i g a t i o n s   \( a c t i o n N e x t S t e p   /   r i s k S u g g e s t i o n \) :   a   '!í   w h a t   t o   d o '   l i n e   u n d e r   e v e r y) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 668.2300000000000182 Td
+(auto-detected action and risk; risk table headers explain Prob / Impact / Score on hover.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 652.6199999999998909 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 652.6199999999998909 Td
+( G u i d e d   t o u r   \( p r o j e c t - t o u r . t s x \) :   7   s p o t l i g h t   s t e p s   \( T o d a y   f o r   y o u  !í   G e t t i n g   s t a r t e d  !í   K e y   n u m b e r s  !í   C h a r t s  !í   A c t i o n s) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 639.5099999999999909 Td
+( &   r i s k s  !í   A I  !í   T a b s \) ;   a u t o - s t a r t s   o n   f i r s t   v i s i t   p e r   b r o w s e r ;   H e l p  !í   T a k e   a   t o u r   r e - o p e n s   i t ;   s t e p s   w h o s e   s e c t i o n   i s) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 626.3999999999998636 Td
+( h i d d e n   f o r   t h e   r o l e   a r e   s k i p p e d ;   k e y b o a r d   E s c   /  !ê   /  !í ;   E N   +   H I   t e x t .) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 610.7899999999999636 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 610.7899999999999636 Td
+(English / Hindi \(project-i18n.ts, lang-toggle.tsx\): ~110 labels ó header buttons, tabs, role lenses, KPI names, card) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 597.6799999999998363 Td
+(titles, legends, table headers, details rows, health states, AI card; persisted in localStorage and applied across list,) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 584.5699999999999363 Td
+(header, overview and glossary. Translation happens inside the shared Kpi / Mini / Ring / Title / Kv components so) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 571.459999999999809 Td
+(call-sites stay plain English.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 555.8499999999999091 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 555.8499999999999091 Td
+(Glossary \(/projects/glossary\): 38 terms across Money, Schedule, Site, Quality & Safety, Procurement, Subcontract) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 542.7399999999997817 Td
+(ó English + Hindi + examples; search and category filter; linked from sidebar, Projects list and Help menu.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 527.1299999999998818 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 527.1299999999998818 Td
+(AI Project Assistant \(project-ai-card.tsx\): wired to the existing copilot \(sendCopilotMessage\) with a compact) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 514.0199999999997544 Td
+(live-data context limited to what the viewer's role may see; 6 suggested prompts per role; Hindi prompts ask for) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 500.9099999999997976 Td
+(Hindi answers; markdown answers rendered inline.) Tj
+ET
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 473.299999999999784 Td
+(5. Access & navigation) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 455.299999999999784 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 455.299999999999784 Td
+(ROUTE_ROLES['/projects'] now includes director \(was project_manager, accounts, site_engineer only\); nav group) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 442.1899999999997704 Td
+(R.PROJ updated to match.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 426.5799999999997567 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 426.5799999999997567 Td
+( N e w   s i d e b a r   e n t r y :   P r o j e c t s   &   S u b c o n t r a c t o r s  !í   G l o s s a r y .) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 410.9699999999997431 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 410.9699999999997431 Td
+(Route tree regenerated to include /projects/glossary \(static route wins over /projects/:id\).) Tj
+ET
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 383.3599999999997294 Td
+(6. Bug fixes) Tj
+ET
+0. G
+0.200025 w
+0. G
+0.200025 w
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+48. 365.3599999999997294 80. -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+52.5 353.5499999999997272 Td
+(Where) Tj
+ET
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+128. 365.3599999999997294 209.6399999999999864 -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+132.5 353.5499999999997272 Td
+(Problem) Tj
+ET
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+337.6399999999999864 365.3599999999997294 209.6399999999999864 -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+342.1399999999999864 353.5499999999997272 Td
+(Fix) Tj
+ET
+0. G
+0.200025 w
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 346.4699999999997431 80. -78.2299999999999898 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 334.6599999999997408 Td
+(Inbox) Tj
+T* (\(/notifications\)) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+128. 346.4699999999997431 209.6399999999999864 -78.2299999999999898 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+132.5 334.6599999999997408 Td
+('This page failed to load ó cannot add) Tj
+T* (postgres_changes callbacks for) Tj
+T* (realtime:push-notif-<user> after subscribe\(\)'.) Tj
+T* (usePushNotifications\(\) ran in both the app layout and) Tj
+T* (the Notifications page; both created the same) Tj
+T* (Supabase channel name, and adding listeners to an) Tj
+T* (already-subscribed channel throws.) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+337.6399999999999864 346.4699999999997431 209.6399999999999864 -78.2299999999999898 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+342.1399999999999864 334.6599999999997408 Td
+(Hook now keeps one shared channel per user with a) Tj
+T* (reference count: the first instance subscribes, later) Tj
+T* (instances reuse it, the last to unmount removes it.) Tj
+T* (API unchanged; StrictMode-safe.) Tj
+T* (\(use-push-notifications.ts\)) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 268.2399999999997817 80. -38.6699999999999946 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 256.4299999999998363 Td
+(Projects list) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+128. 268.2399999999997817 209.6399999999999864 -38.6699999999999946 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+132.5 256.4299999999998363 Td
+(Status badge keyed on in_progress / cancelled,) Tj
+T* (which are not project statuses, so badges were) Tj
+T* (unstyled.) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+337.6399999999999864 268.2399999999997817 209.6399999999999864 -38.6699999999999946 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+342.1399999999999864 256.4299999999998363 Td
+(Keys aligned to the project_status enum.) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 229.5699999999998226 80. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 217.7599999999998772 Td
+(Dashboard charts) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+128. 229.5699999999998226 209.6399999999999864 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+132.5 217.7599999999998772 Td
+(Rings and grid lines rendered black.) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+337.6399999999999864 229.5699999999998226 209.6399999999999864 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+342.1399999999999864 217.7599999999998772 Td
+(Theme variables are oklch; switched from) Tj
+T* (hsl\(var\(--x\)\) to var\(--x\).) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 200.7899999999998499 80. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 188.9799999999999045 Td
+(Dashboard health) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+128. 200.7899999999998499 209.6399999999999864 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+132.5 188.9799999999999045 Td
+(Planning projects showed 'On Track'.) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+337.6399999999999864 200.7899999999998499 209.6399999999999864 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+342.1399999999999864 188.9799999999999045 Td
+(Added 'Not started' health state.) Tj
+ET
+0. G
+0.200025 w
+0.78 G
+0. w
+0. G
+0.200025 w
+0. G
+0.200025 w
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 161.8999999999998636 Td
+(7. Verification performed) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 143.8999999999998636 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 143.8999999999998636 Td
+(TypeScript: every change diffed against a saved baseline ó 0 new errors throughout \(3 pre-existing errors in) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 130.7899999999998499 Td
+(unrelated files remain\).) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 115.1799999999998363 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 115.1799999999998363 Td
+(Production builds: 7 successful Vercel builds \(2ñ4 min each\). Local builds need) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 102.0699999999998226 Td
+(NODE_OPTIONS=--max-old-space-size=8192; added the same variable to Vercel production env.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 86.459999999999809 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 86.459999999999809 Td
+(Live checks: deployed bundle hashes inspected after each release to confirm the new code was being served) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 73.3499999999997954 Td
+(\(PWA service worker can hold old versions ó users refresh once\).) Tj
+ET
+0.88 0.15 0.17 rg
+0. 841.8899999999999864 595.2799999999999727 -14. re
+f
+0.9 0.91 0.92 RG
+48. 40. m
+547.2799999999999727 40. l
+S
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.42 0.447 0.502 rg
+48. 26. Td
+(SESCORE ERP  ∑  Change Log  ∑  22ñ24 October 2026) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.42 0.447 0.502 rg
+506.6399999999999864 26. Td
+(Page 3 of 4) Tj
+ET
+endstream
+endobj
+9 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 10 0 R
+>>
+endobj
+10 0 obj
+<<
+/Length 10550
+>>
+stream
+0.200025 w
+0. G
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 781.8899999999999864 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 781.8899999999999864 Td
+(Lint: repo's prettier and no-explicit-any rules fail on all existing files equally, so they are not enforced; new code) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 768.7799999999999727 Td
+(follows the existing style.) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+52. 753.1699999999999591 Td
+(ï) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.169 0.169 0.176 rg
+64. 753.1699999999999591 Td
+(Manual review of screenshots at each step for truncation, alignment, legend overflow and contrast.) Tj
+ET
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 725.5599999999999454 Td
+(8. Files added / changed) Tj
+ET
+0. G
+0.200025 w
+0. G
+0.200025 w
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+48. 707.5599999999999454 230. -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+52.5 695.75 Td
+(File) Tj
+ET
+0.17 0.17 0.18 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.17 0.17 0.18 rg
+278. 707.5599999999999454 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F2 8.6 Tf
+9.8899999999999988 TL
+1. g
+282.5 695.75 Td
+(Change) Tj
+ET
+0. G
+0.200025 w
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 688.6700000000000728 230. -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 676.8600000000000136 Td
+(src/lib/project-dashboard.ts) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+278. 688.6700000000000728 269.2799999999999727 -28.7799999999999976 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 676.8600000000000136 Td
+( N E W   ó   d a t a   f e t c h ,   m e t r i c s ,   r o l e!í v i e w   m a p p i n g ,   s e c t i o n   v i s i b i l i t y ,) Tj
+T* (status/health styles) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 659.8899999999999864 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 648.0800000000000409 Td
+(src/lib/project-help.ts) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+278. 659.8899999999999864 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 648.0800000000000409 Td
+(NEW ó tooltip texts \(EN/HI\), action next steps, risk suggestions) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 641. 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 629.1900000000000546 Td
+(src/lib/project-i18n.ts) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+278. 641. 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 629.1900000000000546 Td
+(NEW ó EN/HI label dictionary + useLang hook) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 622.1100000000000136 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 610.2999999999999545 Td
+(src/lib/project-report-pdf.ts) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+278. 622.1100000000000136 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 610.2999999999999545 Td
+(NEW ó Project Status Report PDF \(jsPDF\)) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 603.2200000000000273 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 591.4100000000000819 Td
+(src/components/projects/project-form-drawer.tsx) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+278. 603.2200000000000273 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 591.4100000000000819 Td
+(NEW ó Create / Edit project) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 584.3300000000000409 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 572.5199999999999818 Td
+(src/components/projects/project-ai-card.tsx) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+278. 584.3300000000000409 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 572.5199999999999818 Td
+(NEW ó AI Project Assistant card) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 565.4400000000000546 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 553.6300000000001091 Td
+(src/components/projects/help-tip.tsx) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+278. 565.4400000000000546 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 553.6300000000001091 Td
+(NEW ó \(i\) tooltip component) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 546.5500000000000682 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 534.7400000000000091 Td
+(src/components/projects/lang-toggle.tsx) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+278. 546.5500000000000682 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 534.7400000000000091 Td
+(NEW ó EN / HI switch) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 527.6600000000000819 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 515.8500000000001364 Td
+(src/components/projects/project-tour.tsx) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+278. 527.6600000000000819 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 515.8500000000001364 Td
+(NEW ó guided tour) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 508.7700000000000955 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 496.9600000000000932 Td
+(src/routes/_authenticated/projects.tsx) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+278. 508.7700000000000955 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 496.9600000000000932 Td
+(REWRITTEN ó list page) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 489.8800000000001091 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 478.0700000000001069 Td
+(src/routes/_authenticated/projects.$projectId.tsx) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+278. 489.8800000000001091 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 478.0700000000001069 Td
+(REWRITTEN ó header, actions, role tabs, tour mount, edit event) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 470.9900000000001228 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 459.1800000000001205 Td
+(src/routes/_authenticated/projects.$projectId.index.tsx) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+278. 470.9900000000001228 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 459.1800000000001205 Td
+(REWRITTEN ó dashboard overview) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 452.1000000000001364 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 440.2900000000001342 Td
+(src/routes/_authenticated/projects.glossary.tsx) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+278. 452.1000000000001364 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 440.2900000000001342 Td
+(NEW ó glossary page) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 433.2100000000001501 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 421.4000000000001478 Td
+(src/hooks/use-push-notifications.ts) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+278. 433.2100000000001501 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 421.4000000000001478 Td
+(FIXED ó shared realtime channel) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+48. 414.3200000000001637 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 402.5100000000001614 Td
+(src/lib/rbac-matrix.ts ∑ src/lib/nav-config.ts) Tj
+ET
+0.96 0.96 0.96 rg
+0.9 0.91 0.92 RG
+0.4 w
+0.96 g
+278. 414.3200000000001637 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 402.5100000000001614 Td
+(director access to /projects; Glossary nav item) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+48. 395.4300000000001774 230. -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+52.5 383.6200000000001751 Td
+(src/routeTree.gen.ts) Tj
+ET
+1. g
+0.9 0.91 0.92 RG
+0.4 w
+1. g
+278. 395.4300000000001774 269.2799999999999727 -18.8900000000000006 re
+B
+BT
+/F1 8.6 Tf
+9.8899999999999988 TL
+0.169 0.169 0.176 rg
+282.5 383.6200000000001751 Td
+(regenerated) Tj
+ET
+0. G
+0.200025 w
+0.78 G
+0. w
+0. G
+0.200025 w
+0. G
+0.200025 w
+BT
+/F2 13 Tf
+14.9499999999999993 TL
+0.882 0.145 0.169 rg
+48. 356.540000000000191 Td
+(9. Known limits / possible next steps) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.42 0.447 0.502 rg
+52. 338.540000000000191 Td
+(ï) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.42 0.447 0.502 rg
+64. 338.540000000000191 Td
+(Risks are auto-detected only; a manual risk register \(owner, mitigation, review date\) needs a new table.) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.42 0.447 0.502 rg
+52. 323.6200000000002319 Td
+(ï) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.42 0.447 0.502 rg
+64. 323.6200000000002319 Td
+(No project team table exists; 'Project Team' from the reference design is therefore not shown.) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.42 0.447 0.502 rg
+52. 308.7000000000002728 Td
+(ï) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.42 0.447 0.502 rg
+64. 308.7000000000002728 Td
+(Hindi covers the project screens, not the rest of the ERP.) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.42 0.447 0.502 rg
+52. 293.7800000000003138 Td
+(ï) Tj
+ET
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.42 0.447 0.502 rg
+64. 293.7800000000003138 Td
+(A 'Seed demo project' action could create a fully populated sample project for demos.) Tj
+ET
+0.88 0.15 0.17 rg
+0. 841.8899999999999864 595.2799999999999727 -14. re
+f
+0.9 0.91 0.92 RG
+48. 40. m
+547.2799999999999727 40. l
+S
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.42 0.447 0.502 rg
+48. 26. Td
+(SESCORE ERP  ∑  Change Log  ∑  22ñ24 October 2026) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.42 0.447 0.502 rg
+506.6399999999999864 26. Td
+(Page 4 of 4) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R 7 0 R 9 0 R ]
+/Count 4
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+21 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+22 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+23 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+24 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 11 0 R
+/F2 12 0 R
+/F3 13 0 R
+/F4 14 0 R
+/F5 15 0 R
+/F6 16 0 R
+/F7 17 0 R
+/F8 18 0 R
+/F9 19 0 R
+/F10 20 0 R
+/F11 21 0 R
+/F12 22 0 R
+/F13 23 0 R
+/F14 24 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+25 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/Title (˛ˇ S E S C O R E   E R P      C h a n g e   L o g   \( 2 2  2 4   O c t   2 0 2 6 \))
+/Author (SESCORE ERP team)
+/CreationDate (D:20261024105434+05'30')
+>>
+endobj
+26 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 27
+0000000000 65535 f 
+0000049656 00000 n 
+0000051496 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000014135 00000 n 
+0000014272 00000 n 
+0000026568 00000 n 
+0000026705 00000 n 
+0000038914 00000 n 
+0000039052 00000 n 
+0000049731 00000 n 
+0000049857 00000 n 
+0000049988 00000 n 
+0000050122 00000 n 
+0000050260 00000 n 
+0000050384 00000 n 
+0000050513 00000 n 
+0000050645 00000 n 
+0000050781 00000 n 
+0000050909 00000 n 
+0000051036 00000 n 
+0000051165 00000 n 
+0000051298 00000 n 
+0000051400 00000 n 
+0000051749 00000 n 
+0000051958 00000 n 
+trailer
+<<
+/Size 27
+/Root 26 0 R
+/Info 25 0 R
+/ID [ <60376C4328E1FBFA0693B97E8925D7B1> <60376C4328E1FBFA0693B97E8925D7B1> ]
+>>
+startxref
+52062
+%%EOF

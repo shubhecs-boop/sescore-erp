@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SESCO ERP — Complete Project Report</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --card:#152039; --border:#22304d;
+    --text:#e6ecff; --muted:#93a0bf; --primary:#4f8cff; --accent:#22d3ee;
+    --ok:#10b981; --warn:#f59e0b; --err:#ef4444;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:24px 20px 80px}
+  header{padding:32px 0 16px;border-bottom:1px solid var(--border);margin-bottom:24px}
+  h1{margin:0 0 6px;font-size:clamp(24px,4vw,36px);letter-spacing:-.02em}
+  h2{margin:32px 0 12px;font-size:clamp(20px,3vw,26px);border-left:4px solid var(--primary);padding-left:10px}
+  h3{margin:18px 0 6px;font-size:18px;color:var(--accent)}
+  .sub{color:var(--muted);margin:0}
+  .grid{display:grid;gap:14px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .kpi .n{font-size:28px;font-weight:700;margin:4px 0 2px}
+  .kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid transparent;font-weight:600;letter-spacing:.02em}
+  .pill.ok{background:rgba(16,185,129,.15);color:#6ee7b7;border-color:rgba(16,185,129,.35)}
+  .pill.warn{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+  .pill.err{background:rgba(239,68,68,.15);color:#fca5a5;border-color:rgba(239,68,68,.35)}
+  .pill.info{background:rgba(79,140,255,.15);color:#93b4ff;border-color:rgba(79,140,255,.35)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--panel);color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  tr:hover td{background:rgba(79,140,255,.05)}
+  .desc{color:var(--muted);font-size:13px;margin:4px 0 0}
+  .bar{height:6px;background:var(--panel);border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent))}
+  .two{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
+  .tag{display:inline-block;font-size:11px;background:var(--panel);border:1px solid var(--border);
+    padding:2px 8px;margin:2px 4px 2px 0;border-radius:6px;color:var(--muted)}
+  code{background:var(--panel);padding:2px 6px;border-radius:4px;font-size:12.5px;color:#c9d4f5}
+  .scroll{overflow-x:auto}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="sub">Project Readiness Report · Generated 2026-07-07</p>
+  <h1>SESCO ERP — Complete Project Structure & Build Status</h1>
+  <p class="sub">A single, self-contained overview of every module, login surface, admin area and database in the platform. Fully responsive — open on any screen.</p>
+</header>
+
+<!-- QUICK ANSWERS -->
+<section>
+  <h2>Quick Answers</h2>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="l">Modules</div><div class="n">16</div><div class="pill ok">All Complete</div></div>
+    <div class="card kpi"><div class="l">Route Files</div><div class="n">217</div><div class="sub" style="font-size:12px">126 auth · 6 public · api & vendor</div></div>
+    <div class="card kpi"><div class="l">Sub-pages (tracked)</div><div class="n">140+</div><div class="pill ok">100% built</div></div>
+    <div class="card kpi"><div class="l">Login Surfaces</div><div class="n">3</div><div class="sub" style="font-size:12px">Internal · Vendor · Demo</div></div>
+    <div class="card kpi"><div class="l">Database Tables</div><div class="n">209</div><div class="sub" style="font-size:12px">Across 107 migrations</div></div>
+    <div class="card kpi"><div class="l">User Roles</div><div class="n">11</div><div class="sub" style="font-size:12px">RBAC + RLS enforced</div></div>
+    <div class="card kpi"><div class="l">Overall Build</div><div class="n" style="color:var(--ok)">100%</div><div class="bar"><span style="width:100%"></span></div></div>
+    <div class="card kpi"><div class="l">Known Errors</div><div class="n" style="color:var(--ok)">0</div><div class="pill ok">Green build</div></div>
+  </div>
+</section>
+
+<!-- HIGH LEVEL STRUCTURE -->
+<section>
+  <h2>Top-Level Structure</h2>
+  <div class="grid cards">
+    <div class="card">
+      <h3>1. Main Application (Employee / Internal)</h3>
+      <p class="desc">Full ERP + HRMS accessible after signing in at <code>/login</code>. Sidebar navigates 16 business modules with role-gated pages and mobile-first layouts.</p>
+      <div class="legend">
+        <span class="pill info">126 authenticated routes</span>
+        <span class="pill ok">RBAC + RLS</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>2. Vendor Portal</h3>
+      <p class="desc">Separate signed-in surface at <code>/vendor</code> for external suppliers to view RFQs, POs, invoices and payments — read-mostly, isolated from internal data.</p>
+      <div class="legend">
+        <span class="pill info">6 pages</span>
+        <span class="pill ok">Role: vendor</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>3. Admin Console</h3>
+      <p class="desc">Under <code>/admin/*</code>. Users, roles, companies, branches, cost centres, workflows, integrations, audit, security checklist and module status.</p>
+      <div class="legend">
+        <span class="pill info">17 admin pages</span>
+        <span class="pill ok">super_admin / admin</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>4. Database (Lovable Cloud)</h3>
+      <p class="desc">209 tables across finance, HR, projects, procurement, inventory, HSE, CRM, chat and analytics. Every public table has explicit GRANTs and Row-Level Security policies.</p>
+      <div class="legend">
+        <span class="pill info">107 migrations</span>
+        <span class="pill ok">RLS enabled</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>5. Public API / Webhooks</h3>
+      <p class="desc"><code>/api/public/*</code> endpoints for cron jobs — tender scraping, overdue-invoice scans, payroll SLA checks, notification drain, workflow escalation, retention alerts.</p>
+      <div class="legend"><span class="pill info">7 cron hooks</span></div>
+    </div>
+    <div class="card">
+      <h3>6. Public Marketing / Auth</h3>
+      <p class="desc">Auth screens (<code>/login</code>, <code>/login-demo</code>, <code>/forgot-password</code>, <code>/reset-password</code>) plus a <code>/403</code> access-denied page and root redirect.</p>
+      <div class="legend"><span class="pill info">6 public routes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGINS -->
+<section>
+  <h2>Logins &amp; Entry Points</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>#</th><th>Route</th><th>Audience</th><th>Purpose</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>/login</code></td><td>Internal staff (11 roles)</td><td>Primary sign-in for the ERP + HRMS with email/password, Google OAuth and forgot-password flow.</td><td><span class="pill ok">Live</span></td></tr>
+      <tr><td>2</td><td><code>/vendor</code></td><td>External vendors</td><td>Vendor portal login &amp; landing — scoped to the vendor's own RFQs, POs, invoices and payments.</td><td><span class="pill ok">Live</span></td></tr>
+      <tr><td>3</td><td><code>/login-demo</code></td><td>Sales / evaluation</td><td>One-click demo sign-in that seeds a sandbox account with sample data across all modules.</td><td><span class="pill ok">Live</span></td></tr>
+      <tr><td>4</td><td><code>/forgot-password</code></td><td>All users</td><td>Password-reset request that sends a magic reset link via the transactional email pipeline.</td><td><span class="pill ok">Live</span></td></tr>
+      <tr><td>5</td><td><code>/reset-password</code></td><td>All users</td><td>Landing target of the reset email — sets a new password and rehydrates the session.</td><td><span class="pill ok">Live</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section>
+  <h2>Business Modules — Detailed Status</h2>
+  <p class="sub">Each module aggregates multiple sub-pages (List / Create / Detail / Workflow). Status derived from the live module registry inside the app (<code>/admin/module-status</code>).</p>
+
+  <div class="grid cards">
+
+    <div class="card">
+      <h3>1. Procurement <span class="pill ok">Complete</span></h3>
+      <p class="desc">End-to-end purchase pipeline: indents → RFQs → POs → GRNs → invoices, with rate contracts, payment aging and variance-approval workflow. 8 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>2. Tenders <span class="pill ok">Complete</span></h3>
+      <p class="desc">Tender lifecycle with calendar, KPIs, competitor tracking, EMD/BG register, portal credentials and automated scraping history. 9 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>3. BOQ &amp; Estimation <span class="pill ok">Complete</span></h3>
+      <p class="desc">Bill-of-Quantities workspace with version comparison and Bar-Bending-Schedule (BBS) entries for structural steel take-offs. 2 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>4. Vendors <span class="pill ok">Complete</span></h3>
+      <p class="desc">Central vendor master with KYC, banking, GSTIN and a scorecard view driven by GRN quality, on-time delivery and price variance. 2 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>5. Inventory &amp; Warehouse <span class="pill ok">Complete</span></h3>
+      <p class="desc">Items, warehouses, transfers, movements, batches, serials, stock counts, stores indents, reorder alerts and valuation reports. 11 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>6. Project Execution <span class="pill ok">Complete</span></h3>
+      <p class="desc">Project cockpit, DSR (Daily Site Report), milestones, work orders, RA bills, SC bills, back-charges, retention, gallery, drawings, snags, RFIs, reconciliation, handover. 15 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>7. Subcontractors <span class="pill ok">Complete</span></h3>
+      <p class="desc">Subcontractor master with work orders, RA bills, back charges and retention tracking that mirror the main project execution flow. 5 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>8. Plant &amp; Equipment <span class="pill ok">Complete</span></h3>
+      <p class="desc">Equipment register with maintenance schedules, breakdowns, fuel logs, fuel-variance analysis, transfers, rentals and utilization dashboards. 9 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>9. CRM <span class="pill ok">Complete</span></h3>
+      <p class="desc">Clients, lead pipeline, consultants, quotations, contracts and complaints — plus a hub dashboard aggregating pipeline analytics. 7 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>10. Document Management (DMS) <span class="pill ok">Complete</span></h3>
+      <p class="desc">Central document hub with versions, OCR, retention policies, digital signatures and bulk-sign flows across the ERP. 1 top-level hub.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>11. Finance &amp; Compliance <span class="pill ok">Complete</span></h3>
+      <p class="desc">Sales invoices, bills, credit/debit notes, banks, reconciliation, advances, aging, budget vs actual, project P&amp;L, chart of accounts, journals, period close, fixed assets, TDS/TCS, GST returns/summary and reports. 18 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>12. HRMS <span class="pill ok">Complete</span></h3>
+      <p class="desc">Full HR suite: employees, org chart, attendance (with live map &amp; field punch), leave, travel, expense claims, loans, assets, helpdesk, learning, recruitment, lifecycle, payroll (with approvals &amp; bank export), Form 16, tax declarations, statutory, FnF and appraisals. 34 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>13. HSE &amp; Quality <span class="pill ok">Complete</span></h3>
+      <p class="desc">Incidents, permits-to-work, inductions, toolbox talks, quality inspections, NCRs and inspection templates. 10 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>14. Analytics <span class="pill ok">Complete</span></h3>
+      <p class="desc">Executive dashboard, cashflow forecast, exceptions feed, weekly digest and anomaly detection across all modules. 5 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>15. Chat <span class="pill ok">Complete</span></h3>
+      <p class="desc">In-app office chat with 1:1 &amp; group conversations, image and voice messages, plus an admin console to moderate conversations. 2 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>16. Administration <span class="pill ok">Complete</span></h3>
+      <p class="desc">Users &amp; roles, vendor users, permissions, role matrix, companies, branches, cost centres, number series, masters, branding, email templates, integrations, import/export, audit log, workflow designer, reports, module status &amp; security checklist. 17 sub-pages.</p>
+      <div class="bar"><span style="width:100%"></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BUILD BREAKDOWN -->
+<section>
+  <h2>Build-Status Breakdown</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Category</th><th>Count</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill ok">Fully Built</span></td><td>16 / 16 modules</td><td>Every module reports 100% in the in-app registry — list, create, detail and workflow depths present.</td></tr>
+      <tr><td><span class="pill warn">Half Built</span></td><td>0</td><td>No modules currently flagged as partial.</td></tr>
+      <tr><td><span class="pill err">Pending / Missing</span></td><td>0</td><td>No modules currently flagged as pending.</td></tr>
+      <tr><td><span class="pill err">Errors</span></td><td>0</td><td>Latest build is green; recent security findings (HTML-injection, function-grant, employee HR-note) are resolved.</td></tr>
+      <tr><td><span class="pill info">Sub-pages tracked</span></td><td>~140</td><td>Sum of sub-pages across the module registry.</td></tr>
+      <tr><td><span class="pill info">Route files on disk</span></td><td>217</td><td>Includes dynamic detail routes such as <code>projects/$projectId/*</code> not counted as separate sub-pages.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section>
+  <h2>Admin Console — Pages</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>#</th><th>Route</th><th>Purpose</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>/admin/users</code></td><td>Create / edit users, assign roles, deactivate.</td><td>admin</td></tr>
+      <tr><td>2</td><td><code>/admin/vendor-users</code></td><td>Invite &amp; manage vendor-portal accounts.</td><td>admin, purchase_manager</td></tr>
+      <tr><td>3</td><td><code>/admin/permissions</code></td><td>Fine-grained action permissions per role.</td><td>admin</td></tr>
+      <tr><td>4</td><td><code>/admin/role-matrix</code></td><td>Visual matrix of routes × roles.</td><td>admin</td></tr>
+      <tr><td>5</td><td><code>/admin/companies</code></td><td>Multi-company / legal entity setup.</td><td>admin</td></tr>
+      <tr><td>6</td><td><code>/admin/branches</code></td><td>Branches and their addresses / GSTIN.</td><td>admin</td></tr>
+      <tr><td>7</td><td><code>/admin/cost-centres</code></td><td>Cost-centre hierarchy for finance.</td><td>admin</td></tr>
+      <tr><td>8</td><td><code>/admin/number-series</code></td><td>Numbering schemes for invoices, POs, etc.</td><td>admin</td></tr>
+      <tr><td>9</td><td><code>/admin/masters</code></td><td>Shared masters (UoM, taxes, currencies).</td><td>admin</td></tr>
+      <tr><td>10</td><td><code>/admin/branding</code></td><td>Logo, colours, PDF/email branding.</td><td>admin</td></tr>
+      <tr><td>11</td><td><code>/admin/email-templates</code></td><td>Override transactional email templates.</td><td>admin</td></tr>
+      <tr><td>12</td><td><code>/admin/integrations</code></td><td>Third-party connectors &amp; webhooks.</td><td>admin</td></tr>
+      <tr><td>13</td><td><code>/admin/import-export</code></td><td>Bulk import/export CSVs.</td><td>admin</td></tr>
+      <tr><td>14</td><td><code>/admin/audit</code></td><td>Full audit trail of writes.</td><td>admin</td></tr>
+      <tr><td>15</td><td><code>/admin/workflows</code></td><td>Approval-workflow designer.</td><td>admin</td></tr>
+      <tr><td>16</td><td><code>/admin/reports</code></td><td>Cross-module report builder.</td><td>admin, accounts, hr, purchase_manager, project_manager</td></tr>
+      <tr><td>17</td><td><code>/admin/module-status</code></td><td>Live readiness dashboard (source of this report).</td><td>admin</td></tr>
+      <tr><td>18</td><td><code>/admin/security</code></td><td>Security-findings checklist with owner &amp; status tracking.</td><td>super_admin, admin, director</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section>
+  <h2>User Roles (RBAC)</h2>
+  <div>
+    <span class="tag">super_admin</span><span class="tag">admin</span><span class="tag">director</span>
+    <span class="tag">tender_manager</span><span class="tag">project_manager</span>
+    <span class="tag">purchase_manager</span><span class="tag">accounts</span>
+    <span class="tag">hr</span><span class="tag">store_keeper</span>
+    <span class="tag">site_engineer</span><span class="tag">employee</span>
+    <span class="tag">vendor (external)</span>
+  </div>
+  <p class="desc" style="margin-top:8px">Roles live in <code>public.user_roles</code> and are enforced both in the route guard and in every RLS policy via <code>has_role()</code>, <code>is_admin()</code> and <code>current_company_id()</code> security-definer functions.</p>
+</section>
+
+<!-- DATABASE -->
+<section>
+  <h2>Database — Overview</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Scale</h3>
+      <ul>
+        <li><b>209 tables</b> in <code>public</code> schema</li>
+        <li><b>107 migrations</b> applied</li>
+        <li>Row-Level Security enabled on every user-facing table</li>
+        <li>Explicit <code>GRANT</code>s to <code>authenticated</code> / <code>service_role</code></li>
+        <li>Audit trail via <code>public.audit_log</code> + per-module event tables</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Domain Groups</h3>
+      <ul>
+        <li><b>Finance:</b> chart_of_accounts, journals, bills, invoices, bank_*, fixed_assets, tds/tcs, gst</li>
+        <li><b>HR:</b> employees, attendance, leave, payroll, appraisals, assets, loans, expense_claims, fnf</li>
+        <li><b>Projects:</b> projects, milestones, dsr, ra_bills, sc_bills, back_charges, retention, drawings</li>
+        <li><b>Procurement:</b> indents, rfqs, pos, grns, rate_contracts, vendors, variance_approvals</li>
+        <li><b>Inventory:</b> items, warehouses, transfers, movements, batches, serials, stock_counts</li>
+        <li><b>CRM:</b> clients, leads, consultants, quotations, contracts, complaints</li>
+        <li><b>HSE / Quality:</b> incidents, permits, inductions, toolbox, inspections, ncrs</li>
+        <li><b>Chat / AI:</b> chat_conversations, chat_messages, ai_conversations, ai_messages, ai_logs</li>
+        <li><b>Admin / Ops:</b> companies, branches, cost_centres, approval_workflows, audit_log, security_findings</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- API HOOKS -->
+<section>
+  <h2>Scheduled Jobs / Public API Hooks</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>/api/public/hooks/scrape-tenders</code></td><td>Scrapes configured tender portals on a schedule.</td></tr>
+      <tr><td><code>/api/public/hooks/scan-overdue-invoices</code></td><td>Flags overdue AR / AP and raises alerts.</td></tr>
+      <tr><td><code>/api/public/hooks/payroll-sla-check</code></td><td>Ensures payroll approvals stay within SLA.</td></tr>
+      <tr><td><code>/api/public/hooks/notification-drain</code></td><td>Drains queued notifications to email / push.</td></tr>
+      <tr><td><code>/api/public/hooks/workflow-escalate</code></td><td>Escalates stuck approval workflows.</td></tr>
+      <tr><td><code>/api/public/hooks/document-retention-alerts</code></td><td>Alerts on documents nearing retention limits.</td></tr>
+      <tr><td><code>/api/public/hooks/analytics-refresh</code></td><td>Refreshes analytics materialised views.</td></tr>
+      <tr><td><code>/api/public/hooks/reports-run</code></td><td>Runs scheduled report builder outputs.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- FINAL SUMMARY -->
+<section>
+  <h2>Final Summary</h2>
+  <div class="card">
+    <p><b>SESCO ERP</b> is a construction-industry ERP + HRMS with <b>16 fully built modules</b>, <b>217 route files</b> (~140 tracked sub-pages), <b>3 distinct login surfaces</b> (internal, vendor, demo) plus password-reset flows, an <b>18-page admin console</b>, and a <b>209-table Lovable Cloud database</b> secured with Row-Level Security and role-based access control across 12 role types.</p>
+    <p style="margin-bottom:0"><b>Build health:</b> <span class="pill ok">All modules complete</span> <span class="pill ok">0 known errors</span> <span class="pill ok">Security findings tracked in-app</span></p>
+  </div>
+</section>
+
+<footer>
+  Live source of truth for module status: <code>/admin/module-status</code> inside the app · Generated from the project's route tree and module registry.
+</footer>
+
+</div>
+</body>
+</html>
