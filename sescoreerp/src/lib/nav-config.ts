@@ -5,7 +5,7 @@ import {
   ClipboardList, FileQuestion, FileCheck2, PackageCheck, FileSignature, Bell, HardDrive,
   ShieldAlert, Megaphone, ListChecks, AlertCircle, MessageSquare, AlertOctagon,
   Briefcase, Gauge, Settings, Wrench, Building, Hammer, BookOpen, BarChart3, Fuel,
-  ScrollText, Sun, UserPlus, Laptop, GraduationCap, Network, ClipboardCheck, Plane,
+  ScrollText, Sun, UserPlus, Laptop, GraduationCap, Network, ClipboardCheck, Plane, Flame,
 } from "lucide-react";
 import type { ComponentType } from "react";
 import type { AppRole } from "@/hooks/use-auth";
@@ -146,6 +146,7 @@ export const NAV: NavGroup[] = [
     label: "Projects & Subcontractors",
     items: [
       { label: "Projects", to: "/projects", icon: Briefcase, roles: R.PROJ },
+      { label: "Design & Fire NOC (A–R)", to: "/design-flow", icon: Flame, roles: ["super_admin","admin","director","tender_manager","project_manager","site_engineer"] },
       { label: "Glossary", to: "/projects/glossary", icon: BookOpen, roles: R.PROJ },
       {
         label: "Site Execution", to: "/snags", icon: ClipboardCheck, roles: R.PROJ,

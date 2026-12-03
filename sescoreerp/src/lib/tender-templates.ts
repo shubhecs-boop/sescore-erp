@@ -84,6 +84,23 @@ export const DEFAULT_STEPS: TemplateStep[] = [
   { seq: 6, name: "Submit bid on portal", role: "tender_manager", sla_hours: 24, requires_approval: false, approver_role: null, description: null, escalate_after_hours: 6, escalate_to_role: "director" },
 ];
 
+export const FIRE_SAFETY_BID_FORM: BidFormField[] = [
+  ...DEFAULT_BID_FORM,
+  { key: "occupancy_class", label: "Occupancy class (NBC)", type: "select", options: ["Residential", "Commercial / Business", "Industrial", "Hospital / Institutional", "Assembly", "Mixed"] },
+  { key: "building_height_m", label: "Building height (m)", type: "number" },
+  { key: "built_up_area_sqm", label: "Built-up area (sq.m)", type: "number" },
+  { key: "gujarat_fire_noc_scope", label: "Includes Gujarat FSPA & FSCA NOC scope", type: "checkbox" },
+];
+
+export const FIRE_SAFETY_STEPS: TemplateStep[] = [
+  { seq: 1, name: "A) Tender Stage — Receive Drawings, BOQ, Specs & Scope", role: "tender_manager", sla_hours: 24, requires_approval: false, approver_role: null, description: "Verify tender drawings, BOQ, technical specifications and scope boundaries.", escalate_after_hours: 12, escalate_to_role: "director" },
+  { seq: 2, name: "B) Tender Study & Site Review — Plans, Occupancy, Height, Area & Fire Reqs", role: "project_manager", sla_hours: 48, requires_approval: false, approver_role: null, description: "Review building plans, occupancy, height, area and Gujarat Fire Regulations.", escalate_after_hours: 24, escalate_to_role: "director" },
+  { seq: 3, name: "Go / No-Go & Preliminary Design Sizing", role: "tender_manager", sla_hours: 24, requires_approval: true, approver_role: "director", description: null, escalate_after_hours: 12, escalate_to_role: "director" },
+  { seq: 4, name: "Commercial BOQ & Costing Sheet", role: "tender_manager", sla_hours: 72, requires_approval: false, approver_role: null, description: null, escalate_after_hours: 24, escalate_to_role: "director" },
+  { seq: 5, name: "Final Pricing Approval", role: "tender_manager", sla_hours: 24, requires_approval: true, approver_role: "director", description: null, escalate_after_hours: 8, escalate_to_role: "director" },
+  { seq: 6, name: "Submit Bid & Upload Acknowledgement", role: "tender_manager", sla_hours: 24, requires_approval: false, approver_role: null, description: null, escalate_after_hours: 6, escalate_to_role: "director" },
+];
+
 export function slugKey(label: string) {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "field";
 }

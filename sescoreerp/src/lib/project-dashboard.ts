@@ -107,6 +107,7 @@ export interface ProjectBundle {
   drawings: number;
   handover: any[];
   sites: any[];
+  designFlow: any | null;
 }
 
 const rows = async (p: PromiseLike<{ data: unknown }>): Promise<any[]> => {
@@ -124,7 +125,7 @@ export async function fetchProjectBundle(projectId: string): Promise<ProjectBund
   const [
     pmRow, milestones, raBills, gstInvoices, budgets, pos, vendorInvoices, scBills, backCharges,
     fuel, expenses, advances, dsr, dpr, snags, rfis, ncrs, inspections, incidents, permits, toolbox,
-    workOrders, storesIndents, purchaseIndents, alerts, evmRows, drawingsRes, handover, sites,
+    workOrders, storesIndents, purchaseIndents, alerts, evmRows, drawingsRes, handover, sites, designFlowRows,
   ] = await Promise.all([
     (project as any).project_manager_id
       ? supabase.from("profiles").select("id,full_name,designation,avatar_url").eq("id", (project as any).project_manager_id).maybeSingle()
@@ -157,6 +158,7 @@ export async function fetchProjectBundle(projectId: string): Promise<ProjectBund
     supabase.from("drawing_register").select("id", { count: "exact", head: true }).eq("project_id", projectId),
     rows(supabase.from("project_handover").select("id,item,status,due_date,completed_on").eq("project_id", projectId)),
     rows(supabase.from("sites").select("id,name,lat,lng,address").eq("project_id", projectId)),
+    rows((supabase as any).from("design_flows").select("id,current_stage,overall_status,updated_at").eq("project_id", projectId).limit(1)),
   ]);
 
   return {
@@ -168,6 +170,7 @@ export async function fetchProjectBundle(projectId: string): Promise<ProjectBund
     evm: evmRows[0] ?? null,
     drawings: (drawingsRes as any)?.count ?? 0,
     handover, sites,
+    designFlow: designFlowRows[0] ?? null,
   };
 }
 
@@ -478,6 +481,19 @@ export function computeProjectMetrics(b: ProjectBundle): ProjectMetrics {
   for (const a of b.alerts.slice(0, 3)) actions.push({ id: `alert-${a.id}`, title: a.message || `${a.kind}: ${a.metric}`, detail: `Analytics anomaly · ${a.metric}`, severity: a.severity === "high" || a.severity === "critical" ? "high" : "medium", category: "cost", date: a.created_at, to: "/analytics/anomalies" });
   if (approvedBudget === null) actions.push({ id: "budget-missing", title: "No approved budget set", detail: "Add budget lines so EVM and cost control can run.", severity: "info", category: "cost", date: null, to: "/evm" });
   if (ms.length === 0) actions.push({ id: "ms-missing", title: "No milestones defined", detail: "Add weighted milestones to track planned vs actual progress.", severity: "info", category: "schedule", date: null, to: "/milestones" });
+  if (b.designFlow && b.designFlow.overall_status !== "completed") {
+    const st = String(b.designFlow.current_stage ?? "A");
+    const isObs = st === "H" || st === "P";
+    actions.push({
+      id: "design-flow",
+      title: isObs ? `Fire NOC observations at Stage ${st}` : `Design & Fire NOC at Stage ${st}`,
+      detail: `Status: ${String(b.designFlow.overall_status ?? "in_progress").replace(/_/g, " ")}`,
+      severity: isObs ? "high" : "info",
+      category: "quality",
+      date: b.designFlow.updated_at ?? null,
+      to: "/design-flow",
+    });
+  }
   const sevRank: Record<Severity, number> = { high: 0, medium: 1, info: 2 };
   actions.sort((a, c) => sevRank[a.severity] - sevRank[c.severity]);
 

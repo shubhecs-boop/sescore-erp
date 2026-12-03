@@ -27,6 +27,7 @@ const TABS: { to: string; label: string; views: ProjectView[] }[] = [
   { to: "", label: "Overview", views: ["exec", "pm", "finance", "site", "viewer"] },
   { to: "/cockpit", label: "Cockpit", views: ["exec", "pm", "finance"] },
   { to: "/milestones", label: "Milestones", views: ["exec", "pm", "finance", "site", "viewer"] },
+  { to: "/design-flow", label: "Design & Fire NOC", views: ["exec", "pm", "site", "viewer"] },
   { to: "/dsr", label: "Site Reports", views: ["exec", "pm", "site"] },
   { to: "/work-orders", label: "Work Orders", views: ["exec", "pm", "finance"] },
   { to: "/evm", label: "EVM", views: ["exec", "pm", "finance"] },

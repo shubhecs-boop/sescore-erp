@@ -19,6 +19,7 @@ import { CompetitorsTab } from "@/components/tenders/CompetitorsTab";
 import { BidFormTab } from "@/components/tenders/BidFormTab";
 import { CostingSheetTab } from "@/components/tenders/CostingSheetTab";
 import { BidPortalTab } from "@/components/tenders/BidPortalTab";
+import { DesignFlowWorkbench } from "@/components/design-flow/DesignFlowWorkbench";
 
 export const Route = createFileRoute("/_authenticated/tenders/$tenderId")({
   component: TenderDetail,
@@ -134,6 +135,7 @@ function TenderDetail() {
           <TabsTrigger value="assistant">AI Assistant</TabsTrigger>
           <TabsTrigger value="ai">AI Insights</TabsTrigger>
           <TabsTrigger value="eligibility">Eligibility</TabsTrigger>
+          <TabsTrigger value="designflow">Design Inputs (A–B)</TabsTrigger>
           <TabsTrigger value="workflow">Workflow</TabsTrigger>
           <TabsTrigger value="bidform">Bid Form</TabsTrigger>
           <TabsTrigger value="costing">Costing Sheet</TabsTrigger>
@@ -182,6 +184,10 @@ function TenderDetail() {
         </TabsContent>
 
         <TabsContent value="assistant"><AssistantTab tenderId={tenderId} /></TabsContent>
+
+        <TabsContent value="designflow">
+          <DesignFlowWorkbench tenderId={tenderId} flowName={t.title} tenderOnly />
+        </TabsContent>
 
         <TabsContent value="docs"><DocsTab tenderId={tenderId} items={docs} reload={load} /></TabsContent>
 

@@ -1,19 +1,25 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { initDesignFlow } from "@/lib/design-flow.functions";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Upload, CheckCircle2, Trophy, XCircle, FileText } from "lucide-react";
+import { Loader2, Upload, CheckCircle2, Trophy, XCircle, FileText, FolderKanban } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 
 const LOST_REASONS = ["price", "technical", "eligibility", "delivery", "client_relationship", "withdrew", "other"] as const;
 
 export function SubmissionTab({ tenderId, tender, reload }: { tenderId: string; tender: any; reload: () => void }) {
+  const navigate = useNavigate();
+  const initDesignFn = useServerFn(initDesignFlow);
   const [busy, setBusy] = useState(false);
+  const [promoting, setPromoting] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [sub, setSub] = useState({
     submitted_at: tender.submitted_at ? new Date(tender.submitted_at).toISOString().slice(0, 16) : "",
@@ -109,6 +115,51 @@ export function SubmissionTab({ tenderId, tender, reload }: { tenderId: string; 
     finally { setBusy(false); }
   }
 
+  async function convertToProject() {
+    setPromoting(true);
+    try {
+      const { data: existing } = await supabase
+        .from("projects")
+        .select("id")
+        .eq("tender_id", tenderId)
+        .maybeSingle();
+
+      let projectId = existing?.id;
+      if (!projectId) {
+        const { data: created, error } = await supabase
+          .from("projects")
+          .insert({
+            name: tender.title,
+            project_code: `PRJ-${new Date().getFullYear()}-${String(Date.now()).slice(-4)}`,
+            client_id: tender.client_id ?? null,
+            company_id: tender.company_id ?? null,
+            tender_id: tenderId,
+            contract_value: tender.awarded_value ?? tender.estimated_value ?? null,
+            location: tender.location ?? null,
+            status: "planning",
+          })
+          .select("id")
+          .single();
+        if (error) throw error;
+        projectId = created.id;
+      }
+
+      await initDesignFn({
+        data: {
+          projectId,
+          tenderId,
+          flowName: tender.title,
+        },
+      });
+      toast.success("Project & Design Flow ready");
+      navigate({ to: "/projects/$projectId/design-flow", params: { projectId } });
+    } catch (e: any) {
+      toast.error(e?.message ?? "Could not convert tender to project");
+    } finally {
+      setPromoting(false);
+    }
+  }
+
   return (
     <div className="space-y-4">
       <Card className="p-4 space-y-3">
@@ -187,11 +238,17 @@ export function SubmissionTab({ tenderId, tender, reload }: { tenderId: string; 
           <Label>Outcome notes</Label>
           <Textarea rows={2} value={out.outcome_notes} onChange={(e) => setOut({ ...out, outcome_notes: e.target.value })} />
         </div>
-        <div className="flex gap-2 items-center">
+        <div className="flex flex-wrap gap-2 items-center">
           <Button size="sm" onClick={recordOutcome} disabled={busy}>
             {busy ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : out.status === "won" ? <Trophy className="h-4 w-4 mr-1" /> : out.status === "lost" ? <XCircle className="h-4 w-4 mr-1" /> : <CheckCircle2 className="h-4 w-4 mr-1" />}
             Save outcome
           </Button>
+          {tender.status === "won" && (
+            <Button size="sm" variant="outline" onClick={convertToProject} disabled={promoting}>
+              {promoting ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <FolderKanban className="h-4 w-4 mr-1" />}
+              Create / Open Project &amp; Promote Design Flow
+            </Button>
+          )}
           {tender.our_rank && tender.l1_price && tender.estimated_value && (
             <span className="text-xs text-muted-foreground">
               Gap to L1: ₹{(Number(tender.l1_price) - Number(tender.estimated_value)).toLocaleString("en-IN")} ({(((Number(tender.estimated_value) - Number(tender.l1_price)) / Number(tender.l1_price)) * 100).toFixed(1)}%)

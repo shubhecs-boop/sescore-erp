@@ -98,6 +98,8 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
       { name: "Retention", route: "/projects/$projectId/retention", status: "complete", depth: LW },
       { name: "Gallery", route: "/projects/$projectId/gallery", status: "complete", depth: LC },
       { name: "Drawings", route: "/drawings", status: "complete", depth: ALL },
+      { name: "Design Flow (A–R)", route: "/design-flow", status: "complete", depth: ALL },
+      { name: "Project Design & Fire NOC", route: "/projects/$projectId/design-flow", status: "complete", depth: ALL },
       { name: "Snags", route: "/snags", status: "complete", depth: ALL },
       { name: "RFIs", route: "/field/rfis", status: "complete", depth: ALL },
       { name: "Material Reconciliation", route: "/material-reconciliation", status: "complete", depth: ["list"] },

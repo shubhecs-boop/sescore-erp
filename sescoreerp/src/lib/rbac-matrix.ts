@@ -73,6 +73,7 @@ export const ROUTE_ROLES = {
   "/subcontractors": ["project_manager", "accounts"],
   "/snags": ["project_manager", "site_engineer"],
   "/drawings": ["project_manager", "site_engineer", "tender_manager"],
+  "/design-flow": ["director", "tender_manager", "project_manager", "site_engineer"],
   "/bbs": ["project_manager", "site_engineer"],
   "/material-reconciliation": ["project_manager", "accounts", "site_engineer"],
   "/handover": ["project_manager", "accounts"],
@@ -229,6 +230,7 @@ export const ACTION_ROLES = {
   "warehouse.write": ["super_admin", "admin", "store_keeper", "purchase_manager"],
   "item.write": ["super_admin", "admin", "store_keeper", "purchase_manager"],
   "project.write": ["super_admin", "admin", "project_manager"],
+  "design.write": ["super_admin", "admin", "director", "tender_manager", "project_manager", "site_engineer"],
   "dms.write": ["super_admin", "admin", "hr", "accounts", "project_manager", "tender_manager"],
   // HSE & Quality
   "hse.write": ["super_admin", "admin", "project_manager", "site_engineer", "hr"],

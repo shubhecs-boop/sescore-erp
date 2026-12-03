@@ -26,6 +26,7 @@ import { Route as AuthenticatedBoqRouteImport } from './routes/_authenticated/bo
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
 import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated/crm'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDesignFlowRouteImport } from './routes/_authenticated/design-flow'
 import { Route as AuthenticatedDmsRouteImport } from './routes/_authenticated/dms'
 import { Route as AuthenticatedDrawingsRouteImport } from './routes/_authenticated/drawings'
 import { Route as AuthenticatedEquipmentRouteImport } from './routes/_authenticated/equipment'
@@ -217,6 +218,7 @@ import { Route as AuthenticatedProcurementRfqsRfqIdRouteImport } from './routes/
 import { Route as AuthenticatedProjectsProjectIdIndexRouteImport } from './routes/_authenticated/projects.$projectId.index'
 import { Route as AuthenticatedProjectsProjectIdBackChargesRouteImport } from './routes/_authenticated/projects.$projectId.back-charges'
 import { Route as AuthenticatedProjectsProjectIdCockpitRouteImport } from './routes/_authenticated/projects.$projectId.cockpit'
+import { Route as AuthenticatedProjectsProjectIdDesignFlowRouteImport } from './routes/_authenticated/projects.$projectId.design-flow'
 import { Route as AuthenticatedProjectsProjectIdDsrRouteImport } from './routes/_authenticated/projects.$projectId.dsr'
 import { Route as AuthenticatedProjectsProjectIdEvmRouteImport } from './routes/_authenticated/projects.$projectId.evm'
 import { Route as AuthenticatedProjectsProjectIdGalleryRouteImport } from './routes/_authenticated/projects.$projectId.gallery'
@@ -321,6 +323,11 @@ const AuthenticatedCrmRoute = AuthenticatedCrmRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedDesignFlowRoute = AuthenticatedDesignFlowRouteImport.update({
+  id: '/design-flow',
+  path: '/design-flow',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedDmsRoute = AuthenticatedDmsRouteImport.update({
@@ -1418,6 +1425,12 @@ const AuthenticatedProjectsProjectIdCockpitRoute =
     path: '/cockpit',
     getParentRoute: () => AuthenticatedProjectsProjectIdRoute,
   } as any)
+const AuthenticatedProjectsProjectIdDesignFlowRoute =
+  AuthenticatedProjectsProjectIdDesignFlowRouteImport.update({
+    id: '/design-flow',
+    path: '/design-flow',
+    getParentRoute: () => AuthenticatedProjectsProjectIdRoute,
+  } as any)
 const AuthenticatedProjectsProjectIdDsrRoute =
   AuthenticatedProjectsProjectIdDsrRouteImport.update({
     id: '/dsr',
@@ -1556,6 +1569,7 @@ export interface FileRoutesByFullPath {
   '/chat': typeof AuthenticatedChatRouteWithChildren
   '/crm': typeof AuthenticatedCrmRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/design-flow': typeof AuthenticatedDesignFlowRoute
   '/dms': typeof AuthenticatedDmsRoute
   '/drawings': typeof AuthenticatedDrawingsRoute
   '/equipment': typeof AuthenticatedEquipmentRouteWithChildren
@@ -1744,6 +1758,7 @@ export interface FileRoutesByFullPath {
   '/procurement/rfqs/$rfqId': typeof AuthenticatedProcurementRfqsRfqIdRoute
   '/projects/$projectId/back-charges': typeof AuthenticatedProjectsProjectIdBackChargesRoute
   '/projects/$projectId/cockpit': typeof AuthenticatedProjectsProjectIdCockpitRoute
+  '/projects/$projectId/design-flow': typeof AuthenticatedProjectsProjectIdDesignFlowRoute
   '/projects/$projectId/dsr': typeof AuthenticatedProjectsProjectIdDsrRoute
   '/projects/$projectId/evm': typeof AuthenticatedProjectsProjectIdEvmRoute
   '/projects/$projectId/gallery': typeof AuthenticatedProjectsProjectIdGalleryRoute
@@ -1780,6 +1795,7 @@ export interface FileRoutesByTo {
   '/bbs': typeof AuthenticatedBbsRoute
   '/boq': typeof AuthenticatedBoqRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/design-flow': typeof AuthenticatedDesignFlowRoute
   '/dms': typeof AuthenticatedDmsRoute
   '/drawings': typeof AuthenticatedDrawingsRoute
   '/equipment': typeof AuthenticatedEquipmentRouteWithChildren
@@ -1958,6 +1974,7 @@ export interface FileRoutesByTo {
   '/procurement/rfqs/$rfqId': typeof AuthenticatedProcurementRfqsRfqIdRoute
   '/projects/$projectId/back-charges': typeof AuthenticatedProjectsProjectIdBackChargesRoute
   '/projects/$projectId/cockpit': typeof AuthenticatedProjectsProjectIdCockpitRoute
+  '/projects/$projectId/design-flow': typeof AuthenticatedProjectsProjectIdDesignFlowRoute
   '/projects/$projectId/dsr': typeof AuthenticatedProjectsProjectIdDsrRoute
   '/projects/$projectId/evm': typeof AuthenticatedProjectsProjectIdEvmRoute
   '/projects/$projectId/gallery': typeof AuthenticatedProjectsProjectIdGalleryRoute
@@ -2001,6 +2018,7 @@ export interface FileRoutesById {
   '/_authenticated/chat': typeof AuthenticatedChatRouteWithChildren
   '/_authenticated/crm': typeof AuthenticatedCrmRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/design-flow': typeof AuthenticatedDesignFlowRoute
   '/_authenticated/dms': typeof AuthenticatedDmsRoute
   '/_authenticated/drawings': typeof AuthenticatedDrawingsRoute
   '/_authenticated/equipment': typeof AuthenticatedEquipmentRouteWithChildren
@@ -2189,6 +2207,7 @@ export interface FileRoutesById {
   '/_authenticated/procurement/rfqs/$rfqId': typeof AuthenticatedProcurementRfqsRfqIdRoute
   '/_authenticated/projects/$projectId/back-charges': typeof AuthenticatedProjectsProjectIdBackChargesRoute
   '/_authenticated/projects/$projectId/cockpit': typeof AuthenticatedProjectsProjectIdCockpitRoute
+  '/_authenticated/projects/$projectId/design-flow': typeof AuthenticatedProjectsProjectIdDesignFlowRoute
   '/_authenticated/projects/$projectId/dsr': typeof AuthenticatedProjectsProjectIdDsrRoute
   '/_authenticated/projects/$projectId/evm': typeof AuthenticatedProjectsProjectIdEvmRoute
   '/_authenticated/projects/$projectId/gallery': typeof AuthenticatedProjectsProjectIdGalleryRoute
@@ -2232,6 +2251,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/crm'
     | '/dashboard'
+    | '/design-flow'
     | '/dms'
     | '/drawings'
     | '/equipment'
@@ -2420,6 +2440,7 @@ export interface FileRouteTypes {
     | '/procurement/rfqs/$rfqId'
     | '/projects/$projectId/back-charges'
     | '/projects/$projectId/cockpit'
+    | '/projects/$projectId/design-flow'
     | '/projects/$projectId/dsr'
     | '/projects/$projectId/evm'
     | '/projects/$projectId/gallery'
@@ -2456,6 +2477,7 @@ export interface FileRouteTypes {
     | '/bbs'
     | '/boq'
     | '/dashboard'
+    | '/design-flow'
     | '/dms'
     | '/drawings'
     | '/equipment'
@@ -2634,6 +2656,7 @@ export interface FileRouteTypes {
     | '/procurement/rfqs/$rfqId'
     | '/projects/$projectId/back-charges'
     | '/projects/$projectId/cockpit'
+    | '/projects/$projectId/design-flow'
     | '/projects/$projectId/dsr'
     | '/projects/$projectId/evm'
     | '/projects/$projectId/gallery'
@@ -2676,6 +2699,7 @@ export interface FileRouteTypes {
     | '/_authenticated/chat'
     | '/_authenticated/crm'
     | '/_authenticated/dashboard'
+    | '/_authenticated/design-flow'
     | '/_authenticated/dms'
     | '/_authenticated/drawings'
     | '/_authenticated/equipment'
@@ -2864,6 +2888,7 @@ export interface FileRouteTypes {
     | '/_authenticated/procurement/rfqs/$rfqId'
     | '/_authenticated/projects/$projectId/back-charges'
     | '/_authenticated/projects/$projectId/cockpit'
+    | '/_authenticated/projects/$projectId/design-flow'
     | '/_authenticated/projects/$projectId/dsr'
     | '/_authenticated/projects/$projectId/evm'
     | '/_authenticated/projects/$projectId/gallery'
@@ -3030,6 +3055,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/design-flow': {
+      id: '/_authenticated/design-flow'
+      path: '/design-flow'
+      fullPath: '/design-flow'
+      preLoaderRoute: typeof AuthenticatedDesignFlowRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/dms': {
@@ -4369,6 +4401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProjectsProjectIdCockpitRouteImport
       parentRoute: typeof AuthenticatedProjectsProjectIdRoute
     }
+    '/_authenticated/projects/$projectId/design-flow': {
+      id: '/_authenticated/projects/$projectId/design-flow'
+      path: '/design-flow'
+      fullPath: '/projects/$projectId/design-flow'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdDesignFlowRouteImport
+      parentRoute: typeof AuthenticatedProjectsProjectIdRoute
+    }
     '/_authenticated/projects/$projectId/dsr': {
       id: '/_authenticated/projects/$projectId/dsr'
       path: '/dsr'
@@ -4867,6 +4906,7 @@ const AuthenticatedProcurementRouteWithChildren =
 interface AuthenticatedProjectsProjectIdRouteChildren {
   AuthenticatedProjectsProjectIdBackChargesRoute: typeof AuthenticatedProjectsProjectIdBackChargesRoute
   AuthenticatedProjectsProjectIdCockpitRoute: typeof AuthenticatedProjectsProjectIdCockpitRoute
+  AuthenticatedProjectsProjectIdDesignFlowRoute: typeof AuthenticatedProjectsProjectIdDesignFlowRoute
   AuthenticatedProjectsProjectIdDsrRoute: typeof AuthenticatedProjectsProjectIdDsrRoute
   AuthenticatedProjectsProjectIdEvmRoute: typeof AuthenticatedProjectsProjectIdEvmRoute
   AuthenticatedProjectsProjectIdGalleryRoute: typeof AuthenticatedProjectsProjectIdGalleryRoute
@@ -4885,6 +4925,8 @@ const AuthenticatedProjectsProjectIdRouteChildren: AuthenticatedProjectsProjectI
       AuthenticatedProjectsProjectIdBackChargesRoute,
     AuthenticatedProjectsProjectIdCockpitRoute:
       AuthenticatedProjectsProjectIdCockpitRoute,
+    AuthenticatedProjectsProjectIdDesignFlowRoute:
+      AuthenticatedProjectsProjectIdDesignFlowRoute,
     AuthenticatedProjectsProjectIdDsrRoute:
       AuthenticatedProjectsProjectIdDsrRoute,
     AuthenticatedProjectsProjectIdEvmRoute:
@@ -5092,6 +5134,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedChatRoute: typeof AuthenticatedChatRouteWithChildren
   AuthenticatedCrmRoute: typeof AuthenticatedCrmRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDesignFlowRoute: typeof AuthenticatedDesignFlowRoute
   AuthenticatedDmsRoute: typeof AuthenticatedDmsRoute
   AuthenticatedDrawingsRoute: typeof AuthenticatedDrawingsRoute
   AuthenticatedEquipmentRoute: typeof AuthenticatedEquipmentRouteWithChildren
@@ -5179,6 +5222,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedChatRoute: AuthenticatedChatRouteWithChildren,
   AuthenticatedCrmRoute: AuthenticatedCrmRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDesignFlowRoute: AuthenticatedDesignFlowRoute,
   AuthenticatedDmsRoute: AuthenticatedDmsRoute,
   AuthenticatedDrawingsRoute: AuthenticatedDrawingsRoute,
   AuthenticatedEquipmentRoute: AuthenticatedEquipmentRouteWithChildren,
