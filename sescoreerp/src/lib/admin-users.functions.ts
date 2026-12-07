@@ -76,6 +76,16 @@ export const createUserAccount = createServerFn({ method: "POST" })
       phone: data.phone ?? null,
     }).eq("id", newUserId);
 
+    // Supabase Auth writes app_metadata after the user row is inserted, so handle_new_user
+    // still creates the profile without a company. Set it here as the calling admin: the
+    // prevent_profile_tenant_change guard rejects the service role (it has no auth.uid()).
+    if (companyId) {
+      const { error: companyErr } = await context.supabase
+        .from("profiles").update({ company_id: companyId })
+        .eq("id", newUserId).is("company_id", null);
+      if (companyErr) console.error(`[createUserAccount] could not attach ${newUserId} to company: ${companyErr.message}`);
+    }
+
     // Replace default 'employee' role with chosen role
     if (data.role !== "employee") {
       await supabaseAdmin.from("user_roles").delete().eq("user_id", newUserId).eq("role", "employee");
